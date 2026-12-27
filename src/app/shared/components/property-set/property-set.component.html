@@ -1,0 +1,29 @@
+<section class="set" [class.complete]="complete()" [style.--set-color]="meta().color">
+  <header class="set-head">
+    <span class="set-label">{{ meta().label }}</span>
+    @if (complete()) {
+      <span class="crown" title="Collection complète !">♛</span>
+    }
+    <span class="set-count">{{ set().cards.length }}/{{ meta().setSize }}</span>
+  </header>
+
+  <div class="fan">
+    @for (card of set().cards; track card.uid) {
+      <app-card [card]="card" [size]="size()" [allowFlip]="false" [setFilled]="set().cards.length" />
+    }
+    @if (set().houseCard) {
+      <span class="building" title="Maison de Thé : +3M de loyer">🏠 +3M</span>
+    }
+    @if (set().hotelCard) {
+      <span class="building hotel" title="Hôtel du Chapelier : +4M de loyer">🏨 +4M</span>
+    }
+  </div>
+
+  <footer class="set-foot">
+    <span class="rent-label">Loyer</span>
+    @for (pip of rentPips(); track pip.index) {
+      <span class="pip" [class.active]="pip.index < set().cards.length">{{ pip.value }}M</span>
+    }
+    <span class="rent-now">= {{ rentValue() }}M</span>
+  </footer>
+</section>

@@ -1,0 +1,223 @@
+@if (engine.selectionRequest() || engine.reactionRequest() || engine.paymentRequest() || engine.discardRequest()) {
+  <div class="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+
+      <!-- ================= SÉLECTIONS CIBLÉES ================= -->
+      @if (engine.selectionRequest(); as req) {
+        <p class="modal-eyebrow">« {{ req.sourceCard.name }} »</p>
+
+        @switch (req.kind) {
+          @case ('sly') {
+            <h2>Vol du Chat du Cheshire</h2>
+            <p class="hint">Choisis une propriété de {{ foe()?.name }} (hors collection complète) à dérober.</p>
+            <div class="card-row">
+              @for (opt of slyOptions(); track opt.card.uid) {
+                <app-card [card]="opt.card" size="small" [allowFlip]="false"
+                  [selected]="selectedTargetUid() === opt.card.uid"
+                  (cardClick)="pickSly(opt.card.uid)" />
+              } @empty {
+                <p class="empty">Aucune propriété dérobable chez l'adversaire.</p>
+              }
+            </div>
+          }
+          @case ('forced') {
+            <h2>Échange de Chapeaux</h2>
+            @if (forcedStep() === 'target') {
+              <p class="hint">D'abord, la propriété de {{ foe()?.name }} que tu veux recevoir :</p>
+              <div class="card-row">
+                @for (opt of slyOptions(); track opt.card.uid) {
+                  <app-card [card]="opt.card" size="small" [allowFlip]="false"
+                    [selected]="selectedTargetUid() === opt.card.uid"
+                    (cardClick)="pickForcedTarget(opt.card.uid)" />
+                } @empty {
+                  <p class="empty">Rien à échanger chez l'adversaire.</p>
+                }
+              </div>
+            } @else {
+              <p class="hint">Ensuite, ta propriété à offrir en retour :</p>
+              <div class="card-row">
+                @for (opt of ownStealable(); track opt.card.uid) {
+                  <app-card [card]="opt.card" size="small" [allowFlip]="false"
+                    [selected]="selectedOwnUid() === opt.card.uid"
+                    (cardClick)="selectedOwnUid.set(opt.card.uid)" />
+                } @empty {
+                  <p class="empty">Tu n'as aucune propriété échangeable.</p>
+                }
+              </div>
+              <button type="button" class="btn-ghost" (click)="forcedStep.set('target')">← Changer de cible</button>
+            }
+          }
+          @case ('deal-breaker') {
+            <h2>Qu'on lui coupe la tête !</h2>
+            <p class="hint">Choisis une collection complète de {{ foe()?.name }} à saisir :</p>
+            <div class="choice-grid">
+              @for (opt of colorOptions(); track opt.color) {
+                <button type="button" class="choice" [class.picked]="selectedColor() === opt.color"
+                  (click)="pickColor(opt.color)">
+                  <strong>{{ meta(opt.color).label }}</strong>
+                  <span>{{ foeSetCount(opt.color) }}/{{ meta(opt.color).setSize }} cartes chez {{ foe()?.name }}</span>
+                </button>
+              } @empty {
+                <p class="empty">Aucune collection complète chez l'adversaire.</p>
+              }
+            </div>
+          }
+          @case ('rent') {
+            <h2>Réclamer un loyer {{ req.doubled ? '(doublé !)' : '' }}</h2>
+            <p class="hint">Choisis la collection dont tu réclames le loyer :</p>
+            <div class="choice-grid">
+              @for (opt of colorOptions(); track opt.color) {
+                <button type="button" class="choice" [class.picked]="selectedColor() === opt.color"
+                  (click)="pickColor(opt.color)">
+                  <strong>{{ meta(opt.color).label }}</strong>
+                  <span>{{ setCount(opt.color) }}/{{ meta(opt.color).setSize }} cartes — loyer : {{ opt.amount }}M</span>
+                </button>
+              } @empty {
+                <p class="empty">Aucune propriété assortie : le loyer sera de 0M.</p>
+              }
+            </div>
+          }
+          @case ('wild') {
+            <h2>Carte sauvage</h2>
+            <p class="hint">Choisis la collection où « {{ req.sourceCard.name }} » s'installe :</p>
+            <div class="choice-grid">
+              @for (opt of colorOptions(); track opt.color) {
+                <button type="button" class="choice" [class.picked]="selectedColor() === opt.color"
+                  (click)="pickColor(opt.color)">
+                  <strong>{{ meta(opt.color).label }}</strong>
+                  <span>{{ setCount(opt.color) }}/{{ meta(opt.color).setSize }} cartes — complète à {{ meta(opt.color).setSize }}</span>
+                </button>
+              }
+            </div>
+          }
+          @case ('house') {
+            <h2>Maison de Thé</h2>
+            <p class="hint">Pose la maison sur une collection complète (+3M de loyer) :</p>
+            <div class="choice-grid">
+              @for (opt of colorOptions(); track opt.color) {
+                <button type="button" class="choice" [class.picked]="selectedColor() === opt.color"
+                  (click)="pickColor(opt.color)">
+                  <strong>{{ meta(opt.color).label }}</strong>
+                  <span>Collection complète ✓</span>
+                </button>
+              }
+            </div>
+          }
+          @case ('hotel') {
+            <h2>Hôtel du Chapelier</h2>
+            <p class="hint">Pose l'hôtel sur une maison existante (+4M de loyer) :</p>
+            <div class="choice-grid">
+              @for (opt of colorOptions(); track opt.color) {
+                <button type="button" class="choice" [class.picked]="selectedColor() === opt.color"
+                  (click)="pickColor(opt.color)">
+                  <strong>{{ meta(opt.color).label }}</strong>
+                  <span>Maison déjà posée ✓</span>
+                </button>
+              }
+            </div>
+          }
+        }
+
+        <div class="actions">
+          <button type="button" class="btn-ghost" (click)="cancelSelection()">Annuler</button>
+          <button type="button" class="btn-gold" [disabled]="!selectionValid()" (click)="confirmSelection()">
+            Confirmer
+          </button>
+        </div>
+      }
+
+      <!-- ================= RÉACTION : SOURIRE DU CHESHIRE ================= -->
+      @if (engine.reactionRequest(); as req) {
+        <p class="modal-eyebrow">Le Chat sourit…</p>
+        <h2>{{ req.sourceCardName }}</h2>
+        <p class="hint">
+          {{ engine.getPlayer(req.actorId)?.name }} tente : <strong>{{ req.description }}</strong>.
+          Veux-tu jouer « Sourire du Cheshire » pour annuler (ou rétablir) l'action ?
+        </p>
+        @if (reactionJsn(); as jsn) {
+          <div class="jsn-show">
+            <app-card [card]="jsn" size="table" />
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-ghost" (click)="answerReaction(false)">Laisser passer</button>
+            <button type="button" class="btn-grin" (click)="answerReaction(true)">😼 Sourire du Cheshire !</button>
+          </div>
+        } @else {
+          <div class="actions">
+            <button type="button" class="btn-gold" (click)="answerReaction(false)">Continuer</button>
+          </div>
+        }
+      }
+
+      <!-- ================= PAIEMENT (sans monnaie rendue) ================= -->
+      @if (engine.paymentRequest(); as req) {
+        <p class="modal-eyebrow">La dette, ma chère…</p>
+        <h2>Payer {{ req.amount }}M à {{ engine.getPlayer(req.creditorId)?.name }}</h2>
+        <p class="hint">
+          Motif : {{ req.reason }}. Choisis tes cartes à verser —
+          <strong>aucune monnaie n'est rendue</strong> : un surpaiement est perdu pour toi.
+          @if (propertyPaymentLocked()) {
+            Ta banque ({{ paymentBankTotal() }}M) suffit : les propriétés sont verrouillées.
+          }
+        </p>
+
+        <div class="pay-summary">
+          <span>Offert : <strong>{{ paymentSelectedTotal() }}M</strong></span>
+          <span>Reste dû :
+            <strong [class.overpaid]="paymentSelectedTotal() >= req.amount">
+              {{ paymentSelectedTotal() >= req.amount ? '0M ✓' : (req.amount - paymentSelectedTotal()) + 'M' }}
+            </strong>
+          </span>
+          @if (paymentTotalAssets() < req.amount) {
+            <span class="warn">Tu n'as que {{ paymentTotalAssets() }}M au total : tu dois tout verser.</span>
+          }
+        </div>
+
+        <div class="pay-list">
+          @for (cand of paymentCandidates(); track cand.card.uid) {
+            <button type="button" class="pay-row"
+              [class.picked]="paymentSelected().includes(cand.card.uid)"
+              [class.locked]="cand.zone === 'property' && propertyPaymentLocked()"
+              (click)="togglePayment(cand)">
+              <app-card [card]="cand.card" size="mini" [allowFlip]="false"
+                [selected]="paymentSelected().includes(cand.card.uid)" />
+              <span class="pay-info">
+                <strong>{{ cand.card.name }}</strong>
+                <small>{{ cand.zoneLabel }} · {{ cand.card.value }}M</small>
+              </span>
+              <span class="pay-check">{{ paymentSelected().includes(cand.card.uid) ? '✓' : '' }}</span>
+            </button>
+          } @empty {
+            <p class="empty">Aucun bien à verser.</p>
+          }
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-gold" [disabled]="!paymentValid()" (click)="confirmPayment()">
+            Payer {{ paymentSelectedTotal() }}M
+          </button>
+        </div>
+      }
+
+      <!-- ================= DÉFAUSSE (limite de 7) ================= -->
+      @if (engine.discardRequest(); as req) {
+        <p class="modal-eyebrow">Trop de cartes au goûter !</p>
+        <h2>Défausser {{ req.count }} carte(s)</h2>
+        <p class="hint">En fin de tour, tu ne peux garder que 7 cartes. Choisis-en {{ req.count }} à défausser ({{ discardSelected().length }}/{{ req.count }} choisies).</p>
+        <div class="card-row">
+          @for (card of me()?.hand ?? []; track card.uid) {
+            <app-card [card]="card" size="small" [allowFlip]="false"
+              [selected]="discardSelected().includes(card.uid)"
+              (cardClick)="toggleDiscard(card.uid)" />
+          }
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-gold" [disabled]="!discardValid()" (click)="confirmDiscard()">
+            Défausser {{ req.count }} carte(s)
+          </button>
+        </div>
+      }
+
+    </div>
+  </div>
+}

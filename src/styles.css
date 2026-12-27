@@ -1,0 +1,26 @@
+/* Wonderland Deal — nappe de feutre pourpre/émeraude, dorures façon livre de contes. */
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #fdf6df;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -8%, rgba(244, 207, 90, 0.16), transparent 60%),
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.05) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 68%, rgba(255, 255, 255, 0.05) 0 2px, transparent 3px),
+    linear-gradient(160deg, #17473c 0%, #0f352d 48%, #0a2620 100%);
+  background-size: auto, 140px 140px, 180px 180px, auto;
+  background-attachment: fixed;
+}
+
+button { font-family: inherit; }
+input { font-family: inherit; }
+
+::selection { background: #f4cf5a; color: #4a3503; }
+
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: rgba(185, 143, 29, 0.65); border-radius: 8px; }
+*::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.25); }

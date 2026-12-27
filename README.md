@@ -51,5 +51,72 @@ Ensure you have [Node.js](https://nodejs.org) and the [Angular CLI](https://gith
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com<your-username>/wonderland-deal.git
+   git clone https://github.com/<your-username>/wonderland-deal.git
    cd wonderland-deal
+   npm install
+   ```
+2. **Play in dev mode:**
+   ```bash
+   npx ng serve   # http://localhost:4200
+   ```
+3. **Production build:**
+   ```bash
+   npx ng build   # sortie dans dist/wonderland-deal/browser (assets à la racine, dont assets/data/cards.json)
+   ```
+
+---
+
+## 🏗️ Architecture (frontend 100 % navigateur)
+
+L'application Angular est à la racine du dépôt (`src/` = le frontend) et suit `AGENTS.md` :
+
+```text
+src/
+├── assets/data/cards.json          # Deck officiel : exactement 106 cartes
+├── styles.css                      # Nappe globale, thème conte de fées
+└── app/
+    ├── app.component.*             # Coquille racine + <router-outlet>
+    ├── app.routes.ts               # '' = accueil · 'board' = plateau · 'victory'
+    ├── core/
+    │   ├── models/                 # card / player / game (types stricts, aucun DOM)
+    │   ├── constants/              # 7 cartes max, 3 actions/tour, 3 collections pour gagner, barèmes de loyers
+    │   └── services/
+    │       ├── deck.service.ts           # Charge cards.json (HttpClient), valide 106, mélange
+    │       ├── game-engine.service.ts    # Moteur complet (Signals) : tours, chaînes « Sourire du Cheshire », paiement sans monnaie
+    │       ├── ai-opponent.service.ts    # Décisions pures de l'IA (plan de jeu, paiement optimal, défausse)
+    │       └── sound.service.ts          # Petits sons WebAudio générés (aucun asset audio)
+    ├── features/
+    │   ├── home/                   # Nom du joueur, choix d'adversaire, règles, reprise de partie
+    │   ├── board/                  # Plateau : adversaire, paquet/défausse/journal, main du joueur
+    │   └── victory/                # Écran de victoire confettis
+    └── shared/components/
+        ├── card/                   # Grande carte SVG cartoon Lewis Carroll + flip 3D au clic
+        ├── property-set/           # Collection groupée, couronne, barème de loyer, maison/hôtel
+        ├── player-bank/            # Banque et total en millions
+        └── action-modal/           # Cibles, réactions « Sourire », paiement, défausse (> 7 cartes)
+```
+
+Chaque composant est séparé en `.component.ts` / `.component.html` / `.component.css`
+(aucun template ni style inline). L'état du jeu vit dans des **Signals** Angular ;
+le moteur orchestre les résolutions asynchrones (sélection de cible → chaîne de réactions →
+paiement) via des promesses résolues par la modale, ce qui alimente à la fois l'humain et l'IA.
+
+### Composition du paquet (106 cartes)
+
+| Type | Nombre | Détail |
+| :--- | :--- | :--- |
+| Propriétés | 28 | 10 collections (2 à 4 cartes chacune) |
+| Propriétés sauvages | 11 | 1 arc-en-ciel, 4 voies/ateliers, 2+2+2 paires |
+| Loyers | 13 | 3 sauvages + 5 paires × 2 |
+| Actions | 34 | Piochez ×10, Vol ×3, Échange ×3, « Coupe la tête » ×2, Sourire ×3, Dette ×3, Non-Anniversaire ×3, Potion ×2, Maison ×3, Hôtel ×2 |
+| Argent | 20 | 1M ×10, 2M ×5, 3M ×3, 4M ×1, 5M ×1 |
+
+### Règles implémentées
+
+- 3 actions par tour, pioche de 2 (sauf le premier tour), main limitée à 7 en fin de tour.
+- Loyer selon le barème officiel, bonus Maison (+3M) / Hôtel (+4M), Potion qui double le loyer du tour.
+- Paiement : banque d'abord, puis propriétés ; **aucune monnaie rendue** (le surpaiement est perdu).
+- Chaînes de « Sourire du Cheshire » / *Just Say No* en contre-réaction, jusqu'à épuisement des cartes.
+- Vol et échange interdits sur les collections complètes ; saisie d'une collection complète par « Qu'on lui coupe la tête ! ».
+- IA adversaire (4 personnages au choix) : complète ses collections, joue maisons/hôtels, loyers doublés au bon moment, contre les actions néfastes avec son Sourire.
+- Sauvegarde automatique dans `localStorage` au début de ton tour : le bouton « Reprendre la partie » réapparaît sur l'accueil.

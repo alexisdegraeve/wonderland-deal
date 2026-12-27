@@ -1,0 +1,46 @@
+@if (winner(); as w) {
+  <div class="confetti" aria-hidden="true">
+    @for (n of pieces; track n) {
+      <span class="piece" [class]="'piece c' + (n % 3)"></span>
+    }
+  </div>
+
+  <main class="victory">
+    <p class="eyebrow">Off with their head — enfin, presque…</p>
+    <div class="crown-big">👑</div>
+    <h1>{{ w.name }} règne sur Wonderland !</h1>
+    <p class="subtitle">
+      @if (w.id === 0) {
+        Tu as réuni {{ winnerCount() }} collections complètes avant {{ loser()?.name }} ({{ loserCount() }}).
+        Le goûter est à toi, et la Reine boude dans son coin.
+      } @else {
+        {{ loser()?.name }} t'a devancé avec {{ winnerCount() }} collections complètes.
+        Le Chat ricane, mais le thé sera toujours chaud pour une revanche.
+      }
+    </p>
+
+    <section class="card-panel">
+      <h2>Collections de la victoire</h2>
+      <ul>
+        @for (label of winnerSets(); track label) {
+          <li>🫖 {{ label }}</li>
+        }
+      </ul>
+      <p class="stats">
+        Partie close après {{ engine.turnCount() }} tours · paquet restant : {{ engine.deck().length }} cartes ·
+        défausse : {{ engine.discardPile().length }} cartes
+      </p>
+    </section>
+
+    <div class="cta-row">
+      <button type="button" class="btn-launch" (click)="replay()">↺ Une revanche ?</button>
+      <button type="button" class="btn-ghost-light" (click)="home()">⌂ Retour à l'accueil</button>
+    </div>
+  </main>
+} @else {
+  <main class="victory">
+    <h1>Aucune couronne pour l'instant…</h1>
+    <p class="subtitle">La partie n'est pas terminée — ou n'a pas encore commencé.</p>
+    <button type="button" class="btn-launch" (click)="home()">⌂ Aller à la table</button>
+  </main>
+}

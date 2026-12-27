@@ -1,7 +1,8 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { PropertySetState, isSetComplete } from '../../../core/models/player.model';
 import { HOUSE_BONUS, HOTEL_BONUS, PROPERTY_SETS } from '../../../core/constants/game.constants';
 import { CardComponent, CardSize } from '../card/card.component';
+import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
   selector: 'app-property-set',
@@ -11,6 +12,7 @@ import { CardComponent, CardSize } from '../card/card.component';
   styleUrl: './property-set.component.css',
 })
 export class PropertySetComponent {
+  readonly i18n = inject(LanguageService);
   readonly set = input.required<PropertySetState>();
   readonly size = input<CardSize>('small');
 

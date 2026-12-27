@@ -5,50 +5,51 @@
       <div class="brand">♠ Wonderland Deal</div>
       <div class="turn-status" [class.ai-turn]="engine.currentPlayerIndex() === 1">
         @if (engine.winner()) {
-          <span>🏆 {{ engine.winner()?.name }} remporte la partie !</span>
+          <span>{{ i18n.t('board.winner', { name: engine.winner()?.name }) }}</span>
         } @else if (engine.currentPlayerIndex() === 1) {
-          <span>🎩 {{ foe()?.name }} joue…</span>
+          <span>{{ i18n.t('board.aiTurn', { name: foe()?.name }) }}</span>
         } @else {
-          <span>🫖 À toi de jouer, {{ me()?.name }} !</span>
+          <span>{{ i18n.t('board.yourTurn', { name: me()?.name }) }}</span>
         }
-        <span class="plays" title="Actions restantes ce tour">
+        <span class="plays" [title]="i18n.t('board.playsTitle')">
           @for (n of [0, 1, 2]; track n) {
             <span class="potion" [class.used]="n >= engine.playsLeft()">⚗️</span>
           }
         </span>
       </div>
       <div class="top-actions">
+        <app-lang-toggle />
         <button type="button" class="icon-btn" (click)="engine.sound.toggle()"
-          [attr.title]="engine.sound.enabled() ? 'Couper le son' : 'Remettre le son'">
+          [attr.title]="engine.sound.enabled() ? i18n.t('board.soundOff') : i18n.t('board.soundOn')">
           {{ engine.sound.enabled() ? '🔊' : '🔇' }}
         </button>
-        <button type="button" class="icon-btn" (click)="restart()" title="Recommencer une partie">↺</button>
-        <button type="button" class="icon-btn" (click)="quitToHome()" title="Retour à l'accueil">⌂</button>
+        <button type="button" class="icon-btn" (click)="restart()" [title]="i18n.t('board.restartTitle')">↺</button>
+        <button type="button" class="icon-btn" (click)="quitToHome()" [title]="i18n.t('board.homeTitle')">⌂</button>
       </div>
     </header>
 
     @if (engine.doubleArmed() && engine.currentPlayerIndex() === 0) {
-      <p class="double-banner">⚗️ Potion Grandissante bue : ton prochain loyer sera <strong>doublé</strong> !</p>
+      <p class="double-banner">{{ i18n.t('board.doubleBanner') }}</p>
     }
 
     <!-- ===== Zone adversaire ===== -->
-    <section class="zone foe-zone" aria-label="Zone de l'adversaire">
+    <section class="zone foe-zone" [attr.aria-label]="i18n.t('board.oppZone')">
       <div class="player-head">
         <span class="avatar">{{ avatarEmoji(foe()!.avatar) }}</span>
         <span class="player-name">{{ foe()?.name }}</span>
-        <span class="sets-cups" title="Collections complètes">
+        <span class="sets-cups" [title]="i18n.t('board.completeSets')">
           @for (i of cups(foeSets()); track i) {
             <span [class.filled]="isCupFilled(foeSets(), i)">🫖</span>
           }
         </span>
-        <span class="hand-count" title="Cartes en main (verso)">🂠 × {{ foe()?.hand?.length }}</span>
+        <span class="hand-count" [title]="i18n.t('board.handBacks')">🂠 × {{ foe()?.hand?.length }}</span>
         <app-player-bank [player]="foe()!" />
       </div>
       <div class="sets-row">
         @for (set of foe()?.propertySets ?? []; track set.color) {
           <app-property-set [set]="set" size="small" />
         } @empty {
-          <p class="zone-empty">Aucune propriété… pour le moment.</p>
+          <p class="zone-empty">{{ i18n.t('board.noPropsOpp') }}</p>
         }
       </div>
     </section>
@@ -61,20 +62,20 @@
             <span class="deck-crest">♛</span>
             <span class="deck-count">{{ engine.deck().length }}</span>
           </div>
-          <small>Paquet</small>
+          <small>{{ i18n.t('board.deck') }}</small>
         </div>
         <div class="pile">
           @if (engine.topDiscard(); as top) {
             <app-card [card]="top" size="table" />
           } @else {
-            <div class="discard-empty">Défausse vide</div>
+            <div class="discard-empty">{{ i18n.t('board.discardEmpty') }}</div>
           }
-          <small>Défausse ({{ engine.discardPile().length }})</small>
+          <small>{{ i18n.t('board.discard') }} ({{ engine.discardPile().length }})</small>
         </div>
       </div>
 
-      <aside class="log" aria-label="Journal de la partie">
-        <h3>Le journal du Chapelier</h3>
+      <aside class="log" [attr.aria-label]="i18n.t('board.journalLabel')">
+        <h3>{{ i18n.t('board.journal') }}</h3>
         <ol>
           @for (entry of logTail(); track $index) {
             <li>{{ entry }}</li>
@@ -84,18 +85,18 @@
     </section>
 
     <!-- ===== Zone joueur ===== -->
-    <section class="zone me-zone" aria-label="Ta zone">
+    <section class="zone me-zone" [attr.aria-label]="i18n.t('board.meZone')">
       <div class="player-head">
         <span class="avatar">{{ avatarEmoji(me()!.avatar) }}</span>
         <span class="player-name">{{ me()?.name }}</span>
-        <span class="sets-cups" title="Collections complètes">
+        <span class="sets-cups" [title]="i18n.t('board.completeSets')">
           @for (i of cups(mySets()); track i) {
             <span [class.filled]="isCupFilled(mySets(), i)">🫖</span>
           }
         </span>
         <app-player-bank [player]="me()!" />
         <button type="button" class="btn-end" [disabled]="!canEndTurn()" (click)="onEndTurn()">
-          Terminer le tour →
+          {{ i18n.t('board.endTurn') }}
         </button>
       </div>
 
@@ -103,14 +104,13 @@
         @for (set of me()?.propertySets ?? []; track set.color) {
           <app-property-set [set]="set" size="small" />
         } @empty {
-          <p class="zone-empty">Pose tes premières propriétés dès que possible !</p>
+          <p class="zone-empty">{{ i18n.t('board.noPropsMe') }}</p>
         }
       </div>
 
       <div class="hand-zone">
         <p class="hand-hint">
-          Clique une carte pour la retourner · bouton <strong>▶ Jouer</strong> pour la jouer
-          ({{ engine.playsLeft() }} action(s) restante(s) · main : {{ me()?.hand?.length }}/7 en fin de tour)
+          {{ i18n.t('board.handHint', { plays: engine.playsLeft(), count: me()?.hand?.length }) }}
         </p>
         <div class="hand-row">
           @for (card of me()?.hand ?? []; track card.uid) {
@@ -118,7 +118,7 @@
               [playable]="engine.isPlayable(card)"
               (playRequest)="onPlay($event)" />
           } @empty {
-            <p class="zone-empty">Main vide — pioche au prochain tour.</p>
+            <p class="zone-empty">{{ i18n.t('board.handEmpty') }}</p>
           }
         </div>
       </div>
@@ -127,5 +127,5 @@
 
   <app-action-modal />
 } @else {
-  <main class="table-scene"><p class="loading">La table se prépare…</p></main>
+  <main class="table-scene"><p class="loading">{{ i18n.t('board.loading') }}</p></main>
 }

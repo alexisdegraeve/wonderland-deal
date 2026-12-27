@@ -6,14 +6,14 @@
   [class.disabled]="disabled()"
   (click)="onBodyClick()"
   role="button"
-  [attr.aria-label]="card().name"
-  title="Cliquer pour retourner la carte"
+  [attr.aria-label]="i18n.cardName(card())"
+  [title]="i18n.t('card.flipTitle')"
 >
   <div class="inner">
     <!-- ===== RECTO ===== -->
     <div class="face front">
       <div class="accent" [style.background]="accent()"></div>
-      <div class="card-name">{{ card().name }}</div>
+      <div class="card-name">{{ i18n.cardName(card()) }}</div>
 
       <div class="art" [attr.data-art]="card().art">
         @if (card().art === 'alice') {
@@ -215,15 +215,15 @@
           }
         </div>
       }
-      <p class="desc">{{ card().description }}</p>
+      <p class="desc">{{ i18n.cardDescription(card()) }}</p>
 
       <div class="footer">
-        <span class="coin" title="Valeur d'échange">{{ card().value }}M</span>
+        <span class="coin" [title]="i18n.t('type.money')">{{ card().value }}M</span>
         <span class="type-label">{{ typeLabel() }}</span>
       </div>
 
       @if (playable()) {
-        <button type="button" class="play-btn" (click)="onPlay($event)">▶ Jouer</button>
+        <button type="button" class="play-btn" (click)="onPlay($event)">{{ i18n.t('common.play') }}</button>
       }
     </div>
 
@@ -237,9 +237,9 @@
         <path d="M50 24v6M50 70v6M32 50h6M62 50h6" stroke="#f4cf5a" stroke-width="2"/>
       </svg>
       <div class="back-title">WONDERLAND<br />DEAL</div>
-      <div class="back-sub">« Curioser and curioser… »</div>
+      <div class="back-sub">{{ i18n.t('card.motto') }}</div>
       @if (playable()) {
-        <button type="button" class="play-btn" (click)="onPlay($event)">▶ Jouer</button>
+        <button type="button" class="play-btn" (click)="onPlay($event)">{{ i18n.t('common.play') }}</button>
       }
     </div>
   </div>

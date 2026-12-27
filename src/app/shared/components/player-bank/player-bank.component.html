@@ -1,14 +1,14 @@
-<section class="bank" aria-label="Banque">
+<section class="bank" [attr.aria-label]="i18n.t('bank.title')">
   <header class="bank-head">
-    <span class="bank-title">🫖 Banque</span>
+    <span class="bank-title">{{ i18n.t('bank.title') }}</span>
     <span class="bank-total">{{ total() }}M</span>
-    <span class="bank-count">{{ player().bank.length }} carte(s)</span>
+    <span class="bank-count">{{ player().bank.length }} {{ i18n.t('common.cards') }}</span>
   </header>
   <div class="stack">
     @for (card of sortedBank(); track card.uid) {
       <app-card [card]="card" size="mini" [allowFlip]="false" />
     } @empty {
-      <span class="empty">Coffret vide…</span>
+      <span class="empty">{{ i18n.t('bank.empty') }}</span>
     }
   </div>
 </section>

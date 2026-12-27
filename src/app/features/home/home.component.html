@@ -1,41 +1,40 @@
 <main class="home">
+  <div class="lang-row"><app-lang-toggle /></div>
+
   <section class="hero">
-    <p class="eyebrow">Lewis Carroll présente une partie de cartes bien étrange…</p>
+    <p class="eyebrow">{{ i18n.t('home.eyebrow') }}</p>
     <h1>Wonderland <span>Deal</span></h1>
-    <p class="tagline">
-      Réunis <strong>3 collections complètes</strong> avant le Chat du Cheshire — à coups de loyers doublés,
-      de vols souriants et de coupes de têtes bien senties.
-    </p>
+    <p class="tagline">{{ i18n.t('home.tagline') }}</p>
 
     <div class="fan" aria-hidden="true">
       @for (card of previewCards(); track card.uid) {
         <app-card [card]="card" size="hand" />
       } @empty {
         <p class="deck-status">
-          @if (deckService.loading()) { Le Lapin mélange le paquet… }
-          @else if (deckService.loadError()) { Impossible de charger le paquet ({{ deckService.loadError() }}). }
+          @if (deckService.loading()) { {{ i18n.t('home.deckLoading') }} }
+          @else if (deckService.loadError()) { {{ i18n.t('home.deckErrorPrefix') }} ({{ deckService.loadError() }}). }
           @else { … }
         </p>
       }
     </div>
     @if (previewCards().length) {
-      <p class="fan-hint">Psst — clique sur une carte pour la retourner.</p>
+      <p class="fan-hint">{{ i18n.t('home.fanHint') }}</p>
     }
 
     <form class="setup" (submit)="$event.preventDefault()">
       <label class="field">
-        <span>Ton nom au pays des Merveilles</span>
+        <span>{{ i18n.t('home.yourName') }}</span>
         <input type="text" maxlength="24" [value]="playerName()" (input)="playerName.set($any($event.target).value)" />
       </label>
 
       <fieldset class="personas">
-        <legend>Ton adversaire patiente à la table de thé</legend>
+        <legend>{{ i18n.t('home.chooseOpponent') }}</legend>
         <div class="persona-grid">
           @for (persona of personas; track persona.name; let i = $index) {
             <button type="button" class="persona" [class.picked]="personaIndex() === i"
               (click)="personaIndex.set(i)">
-              <strong>{{ persona.name }}</strong>
-              <small>{{ persona.trait }}</small>
+              <strong>{{ personaName(persona) }}</strong>
+              <small>{{ personaTrait(persona) }}</small>
             </button>
           }
         </div>
@@ -44,51 +43,49 @@
       <div class="cta-row">
         <button type="button" class="btn-launch" [disabled]="starting() || deckService.loading()"
           (click)="start(false)">
-          @if (starting()) { La table se prépare… } @else { ♠ Commencer la partie }
+          @if (starting()) { {{ i18n.t('home.starting') }} } @else { {{ i18n.t('home.start') }} }
         </button>
         @if (hasSave()) {
           <button type="button" class="btn-resume" [disabled]="starting()" (click)="start(true)">
-            Reprendre la partie sauvegardée
+            {{ i18n.t('home.resume') }}
           </button>
         }
         <button type="button" class="btn-rules" (click)="toggleRules()">
-          {{ showRules() ? 'Masquer les règles' : '📖 Les règles du goûter' }}
+          {{ showRules() ? i18n.t('home.rulesHide') : i18n.t('home.rulesShow') }}
         </button>
       </div>
       @if (deckService.loadError()) {
-        <p class="error">Le paquet est introuvable : {{ deckService.loadError() }}</p>
+        <p class="error">{{ i18n.t('home.errorPrefix') }} {{ deckService.loadError() }}</p>
       }
       <p class="deck-count">
-        Paquet de {{ deckService.definitions().length || '…' }} cartes · 100 % navigateur, aucune donnée ne quitte la table.
+        {{ i18n.t('home.deckOf') }} {{ deckService.definitions().length || '…' }} {{ i18n.t('home.deckCards') }}
+        {{ i18n.t('home.deckTail') }}
       </p>
     </form>
   </section>
 
   @if (showRules()) {
     <section class="rules">
-      <h2>Les règles du goûter</h2>
+      <h2>{{ i18n.t('rules.title') }}</h2>
       <ol>
-        <li><strong>À ton tour :</strong> pioche 2 cartes (sauf au tout premier tour), puis joue jusqu'à <strong>3 cartes</strong>.</li>
-        <li><strong>Collections :</strong> pose tes propriétés et cartes sauvages. Une collection complète vaut de <strong>3 collections complètes = victoire</strong>.</li>
-        <li><strong>Loyers :</strong> réclame le loyer d'une collection que tu possèdes (barème affiché sous chaque collection). La <em>Potion Grandissante</em> double le prochain loyer.</li>
-        <li><strong>Paiement :</strong> on paie d'abord avec la banque, puis avec des propriétés. <strong>Pas de monnaie rendue</strong> : un trop-plein est perdu !</li>
-        <li><strong>« Sourire du Cheshire » :</strong> annule l'action adverse — et l'adversaire peut contre-attaquer avec le sien. Les chaînes de sourires sont terribles.</li>
-        <li><strong>Maison &amp; Hôtel :</strong> +3M / +4M de loyer sur une collection complète (l'hôtel exige la maison).</li>
-        <li><strong>Fin de tour :</strong> garde au maximum <strong>7 cartes</strong>, sinon défausse l'excédent.</li>
+        @for (n of ruleNumbers; track n) {
+          <li>{{ i18n.t('rules.' + n) }}</li>
+        }
       </ol>
 
-      <h3>Le casting des cartes</h3>
+      <h3>{{ i18n.t('rules.casting') }}</h3>
       <table>
-        <thead><tr><th>Mécanique classique</th><th>Wonderland Deal</th><th>Vedette</th></tr></thead>
+        <thead>
+          <tr>
+            <th>{{ i18n.t('rules.colClassic') }}</th>
+            <th>{{ i18n.t('rules.colWonder') }}</th>
+            <th>{{ i18n.t('rules.colStar') }}</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><td>Deal Breaker</td><td>« Qu'on lui coupe la tête ! »</td><td>La Reine de Cœur</td></tr>
-          <tr><td>Just Say No</td><td>« Sourire du Cheshire »</td><td>Le Chat du Cheshire</td></tr>
-          <tr><td>Forced Deal</td><td>« Échange de Chapeaux »</td><td>Chapelier &amp; Lièvre</td></tr>
-          <tr><td>Sly Deal</td><td>« Vol du Chat du Cheshire »</td><td>Le Chat du Cheshire</td></tr>
-          <tr><td>Pass Go</td><td>« Piochez 2 Cartes »</td><td>Le Lapin Blanc</td></tr>
-          <tr><td>It's My Birthday</td><td>« Un Non-Anniversaire ! »</td><td>Le Loir</td></tr>
-          <tr><td>Double The Rent</td><td>« Potion Grandissante »</td><td>Alice</td></tr>
-          <tr><td>House / Hotel</td><td>« Maison de Thé » / « Hôtel du Chapelier »</td><td>Le Chapelier Fou</td></tr>
+          @for (row of castRows(); track row.classic) {
+            <tr><td>{{ row.classic }}</td><td>{{ row.wonder }}</td><td>{{ row.star }}</td></tr>
+          }
         </tbody>
       </table>
     </section>

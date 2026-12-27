@@ -1,8 +1,8 @@
 <section class="set" [class.complete]="complete()" [style.--set-color]="meta().color">
   <header class="set-head">
-    <span class="set-label">{{ meta().label }}</span>
+    <span class="set-label">{{ i18n.setLabel(set().color) }}</span>
     @if (complete()) {
-      <span class="crown" title="Collection complète !">♛</span>
+      <span class="crown" [title]="i18n.t('set.completeTitle')">♛</span>
     }
     <span class="set-count">{{ set().cards.length }}/{{ meta().setSize }}</span>
   </header>
@@ -12,15 +12,15 @@
       <app-card [card]="card" [size]="size()" [allowFlip]="false" [setFilled]="set().cards.length" />
     }
     @if (set().houseCard) {
-      <span class="building" title="Maison de Thé : +3M de loyer">🏠 +3M</span>
+      <span class="building" [title]="i18n.t('set.houseTip')">🏠 +3M</span>
     }
     @if (set().hotelCard) {
-      <span class="building hotel" title="Hôtel du Chapelier : +4M de loyer">🏨 +4M</span>
+      <span class="building hotel" [title]="i18n.t('set.hotelTip')">🏨 +4M</span>
     }
   </div>
 
   <footer class="set-foot">
-    <span class="rent-label">Loyer</span>
+    <span class="rent-label">{{ i18n.t('rent.label') }}</span>
     @for (pip of rentPips(); track pip.index) {
       <span class="pip" [class.active]="pip.index < set().cards.length">{{ pip.value }}M</span>
     }

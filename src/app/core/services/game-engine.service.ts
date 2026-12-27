@@ -15,6 +15,7 @@ import {
 import { DeckService } from './deck.service';
 import { AiOpponentService } from './ai-opponent.service';
 import { SoundService } from './sound.service';
+import { LanguageService } from './language.service';
 
 const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const other = (id: number) => 1 - id;
@@ -24,6 +25,7 @@ export class GameEngineService {
   private readonly deckService = inject(DeckService);
   private readonly ai = inject(AiOpponentService);
   readonly sound = inject(SoundService);
+  readonly i18n = inject(LanguageService);
 
   // ---- État Signals ----
   readonly players = signal<Player[]>([]);
@@ -124,9 +126,9 @@ export class GameEngineService {
     this.discardPile.set([]);
     this.started.set(true);
     this.firstTurnPending = true;
-    this.log(
-      `La partie commence ! ${settings.playerName} affronte ${settings.opponentName} autour de la table de thé. Premier tour : pas de pioche.`,
-    );
+    this.log(this.i18n.t('log.welcome', {
+      player: settings.playerName, foe: settings.opponentName,
+    }));
     await this.beginTurn(0, session);
     this.save();
   }
@@ -165,7 +167,7 @@ export class GameEngineService {
         }
         remaining.push(...recycled);
         this.discardPile.set([]);
-        this.log('Le Lapin ramasse la défausse et re-mélange le paquet !');
+        this.log(this.i18n.t('log.reshuffle'));
       }
       drawn.push(remaining.pop()!);
     }
@@ -243,7 +245,7 @@ export class GameEngineService {
     this.winnerId.set(w.id);
     this.sound.win();
     this.clearSave();
-    this.log(`Victoire ! ${w.name} a réuni ${WIN_SETS} collections complètes. La Reine applaudit (à contrecœur).`);
+    this.log(this.i18n.t('log.victory', { name: w.name, sets: WIN_SETS }));
     return true;
   }
 
@@ -288,7 +290,7 @@ export class GameEngineService {
       this.logEntries.set(snap.logEntries ?? []);
       this.settings.set(snap.settings);
       this.started.set(true);
-      this.log('La partie reprend là où le thé s’était refroidi…');
+      this.log(this.i18n.t('log.resume'));
       return true;
     } catch {
       return false;
@@ -305,7 +307,7 @@ export class GameEngineService {
       const drawn = this.drawCards(playerIdx, DRAW_PER_TURN);
       const p = this.getPlayer(playerIdx);
       if (drawn.length > 0) {
-        this.log(`${p?.name} pioche ${drawn.length} carte(s).`);
+        this.log(this.i18n.t('log.draw', { name: p?.name ?? '?', count: drawn.length }));
         if (playerIdx === 0) this.sound.draw();
       }
     }
@@ -347,7 +349,11 @@ export class GameEngineService {
       const removed = current.hand.filter((c) => ids.includes(c.uid));
       this.mutatePlayer(playerId, (p) => ({ ...p, hand: p.hand.filter((c) => !ids.includes(c.uid)) }));
       removed.forEach((c) => this.discardCard(c));
-      this.log(`${current.name} défausse ${removed.map((c) => c.name).join(', ')} (limite de ${MAX_HAND_SIZE} cartes).`);
+      this.log(this.i18n.t('log.discard', {
+        name: current.name,
+        cards: removed.map((c) => this.i18n.cardName(c)).join(', '),
+        max: MAX_HAND_SIZE,
+      }));
       return;
     }
   }
@@ -434,11 +440,7 @@ export class GameEngineService {
       this.discardCard(jsn);
       blocked = !blocked;
       this.sound.block();
-      this.log(
-        blocked
-          ? `${p.name} brandit son « Sourire du Cheshire » : l'action est annulée !`
-          : `${p.name} contre le « Sourire » adverse : l'action reprend son cours…`,
-      );
+      this.log(this.i18n.t(blocked ? 'log.reactBlocked' : 'log.reactRestored', { name: p.name }));
       responder = other(responder);
     }
     return blocked;
@@ -453,7 +455,7 @@ export class GameEngineService {
     const creditor = this.getPlayer(creditorId);
     if (!payer || !creditor) return;
     if (playerTotalAssets(payer) <= 0) {
-      this.log(`${payer.name} n'a plus aucun bien : impossible de payer ${amount}M.`);
+      this.log(this.i18n.t('log.noAssets', { name: payer.name, amount }));
       return;
     }
     let ids: string[];
@@ -493,8 +495,8 @@ export class GameEngineService {
     this.sound.coin();
     this.log(
       paid >= requested
-        ? `${payer.name} paie ${paid}M à ${creditor.name} (dette de ${requested}M — pas de monnaie rendue !).`
-        : `${payer.name} ne peut verser que ${paid}M sur ${requested}M dus.`,
+        ? this.i18n.t('log.paidOver', { payer: payer.name, creditor: creditor.name, paid, amount: requested })
+        : this.i18n.t('log.paidPartial', { payer: payer.name, paid, amount: requested }),
     );
     this.save();
   }
@@ -568,7 +570,7 @@ export class GameEngineService {
     ): Promise<boolean> => {
       if (!removeAndConsume()) return false;
       this.sound.playCard();
-      const blocked = await this.runReactionChain(session, actorId, target.id, kind, card.name, description, amount);
+      const blocked = await this.runReactionChain(session, actorId, target.id, kind, this.i18n.cardName(card), description, amount);
       if (stale()) return false;
       if (!blocked) await execute();
       if (stale()) return false;
@@ -580,18 +582,18 @@ export class GameEngineService {
 
     // -- Réaction seulement
     if (isJustSayNo(card)) {
-      this.log(`« Sourire du Cheshire » ne se joue qu'en réponse à une action adverse.`);
+      this.log(this.i18n.t('log.jsnOnly'));
       return false;
     }
 
     // -- Potion Grandissante
     if (card.action === 'double-rent') {
-      if (this.doubleArmed()) { this.log('La Potion est déjà bue pour ce tour.'); return false; }
+      if (this.doubleArmed()) { this.log(this.i18n.t('log.doubleAlready')); return false; }
       if (!removeAndConsume()) return false;
       this.discardCard(card);
       this.doubleArmed.set(true);
       this.sound.playCard();
-      this.log(`${actor.name} boit la « Potion Grandissante » : le prochain loyer sera doublé.`);
+      this.log(this.i18n.t('log.doubleDrunk', { name: actor.name }));
       this.save();
       return true;
     }
@@ -602,7 +604,7 @@ export class GameEngineService {
       this.discardCard(card);
       this.drawCards(actorId, DRAW_PER_TURN);
       this.sound.playCard();
-      this.log(`${actor.name} joue « Piochez 2 Cartes » et pioche 2 cartes.`);
+      this.log(this.i18n.t('log.passGo', { name: actor.name, card: this.i18n.cardName(card) }));
       this.save();
       return true;
     }
@@ -613,7 +615,7 @@ export class GameEngineService {
       if (!removed) return false;
       this.mutatePlayer(actorId, (p) => ({ ...p, bank: [...p.bank, removed] }));
       this.sound.coin();
-      this.log(`${actor.name} verse ${removed.name} (${removed.value}M) à sa banque.`);
+      this.log(this.i18n.t('log.money', { name: actor.name, card: this.i18n.cardName(removed), value: removed.value }));
       this.save();
       return true;
     }
@@ -624,7 +626,11 @@ export class GameEngineService {
       if (!removed) return false;
       this.addPropertyCard(actorId, removed);
       this.sound.playCard();
-      this.log(`${actor.name} pose « ${removed.name} » (${removed.color ? PROPERTY_SETS[removed.color].label : ''}).`);
+      this.log(this.i18n.t('log.property', {
+        name: actor.name,
+        card: this.i18n.cardName(removed),
+        set: removed.color ? this.i18n.setLabel(removed.color) : '',
+      }));
       this.checkWinner(); this.save();
       return true;
     }
@@ -640,7 +646,7 @@ export class GameEngineService {
       if (!removed) return false;
       this.addPropertyCard(actorId, { ...removed, assignedColor: color });
       this.sound.playCard();
-      this.log(`${actor.name} place « ${removed.name} » dans « ${PROPERTY_SETS[color].label} ».`);
+      this.log(this.i18n.t('log.wildPlaced', { name: actor.name, card: this.i18n.cardName(removed), set: this.i18n.setLabel(color) }));
       this.checkWinner(); this.save();
       return true;
     }
@@ -651,7 +657,7 @@ export class GameEngineService {
       const eligible = actor.propertySets.filter((s) =>
         isSetComplete(s) && (isHouse ? !s.houseCard : !!s.houseCard && !s.hotelCard));
       if (eligible.length === 0) {
-        this.log(`${actor.name} ne peut pas poser ${card.name} : aucune collection complète éligible.`);
+        this.log(this.i18n.t('log.cantPlace', { name: actor.name, card: this.i18n.cardName(card) }));
         return false;
       }
       let color = preset?.color;
@@ -670,7 +676,7 @@ export class GameEngineService {
           s.color === color ? { ...s, ...(isHouse ? { houseCard: removed } : { hotelCard: removed }) } : s),
       }));
       this.sound.playCard();
-      this.log(`${actor.name} pose « ${removed.name} » sur « ${PROPERTY_SETS[color].label} ».`);
+      this.log(this.i18n.t('log.buildingPlaced', { name: actor.name, card: this.i18n.cardName(removed), set: this.i18n.setLabel(color) }));
       this.save();
       return true;
     }
@@ -686,7 +692,7 @@ export class GameEngineService {
         const removed = removeAndConsume();
         if (!removed) return false;
         this.discardCard(removed);
-        this.log(`${actor.name} réclame un loyer sans propriété assortie : 0M. Hélas.`);
+        this.log(this.i18n.t('log.rentZero', { name: actor.name }));
         this.save();
         return true;
       }
@@ -702,14 +708,15 @@ export class GameEngineService {
       const base = this.rentFor(actor, color);
       const amount = doubled ? base * 2 : base;
       if (doubled) this.doubleArmed.set(false);
-      const label = PROPERTY_SETS[color].label;
+      const label = this.i18n.setLabel(color);
       return targeted(
         'rent',
-        `Loyer de ${amount}M pour « ${label} »${doubled ? ' (doublé par la Potion)' : ''}`,
+        this.i18n.t(doubled ? 'act.rentDoubled' : 'act.rent', { amount, set: label }),
         amount,
         async () => {
-          this.log(`${actor.name} réclame ${amount}M de loyer (« ${label} »).`);
-          await this.requestPayment(session, target.id, actorId, amount, `loyer de « ${label} »`);
+          this.log(this.i18n.t('log.rentClaim', { name: actor.name, amount, set: label }));
+          await this.requestPayment(session, target.id, actorId, amount,
+            this.i18n.t('pay.rentReason', { set: label }));
         },
       );
     }
@@ -718,9 +725,10 @@ export class GameEngineService {
     if (card.action === 'debt-collector' || card.action === 'birthday') {
       const amount = card.action === 'debt-collector' ? 3 : 2;
       const kind: TargetedKind = card.action === 'debt-collector' ? 'debt-collector' : 'birthday';
-      return targeted(kind, `${card.name} : ${amount}M dus`, amount, async () => {
-        this.log(`${actor.name} exige ${amount}M (${card.name}).`);
-        await this.requestPayment(session, target.id, actorId, amount, card.name);
+      const cardLabel = this.i18n.cardName(card);
+      return targeted(kind, this.i18n.t('act.due', { card: cardLabel, amount }), amount, async () => {
+        this.log(this.i18n.t('log.demand', { name: actor.name, amount, card: cardLabel }));
+        await this.requestPayment(session, target.id, actorId, amount, cardLabel);
       });
     }
 
@@ -729,11 +737,11 @@ export class GameEngineService {
       const payload = await select('sly', null);
       if (stale() || !payload?.targetCardUid) return false;
       const targetUid = payload.targetCardUid;
-      return targeted('sly-deal', 'Vol d’une propriété adverse', null, () => {
+      return targeted('sly-deal', this.i18n.t('act.sly'), null, () => {
         const stolen = this.removePropertyCard(target.id, targetUid);
         if (stolen) {
           this.addPropertyCard(actorId, stolen);
-          this.log(`${actor.name} vole « ${stolen.name} » à ${target.name} !`);
+          this.log(this.i18n.t('log.steal', { name: actor.name, card: this.i18n.cardName(stolen), target: target.name }));
         }
       });
     }
@@ -743,13 +751,18 @@ export class GameEngineService {
       const payload = await select('forced', null);
       if (stale() || !payload?.targetCardUid || !payload.ownCardUid) return false;
       const { targetCardUid, ownCardUid } = payload;
-      return targeted('forced-deal', 'Échange d’une propriété', null, () => {
+      return targeted('forced-deal', this.i18n.t('act.forced'), null, () => {
         const theirs = this.removePropertyCard(target.id, targetCardUid);
         const mine = this.removePropertyCard(actorId, ownCardUid);
         if (theirs && mine) {
           this.addPropertyCard(actorId, theirs);
           this.addPropertyCard(target.id, mine);
-          this.log(`${actor.name} échange « ${mine.name} » contre « ${theirs.name} » de ${target.name}.`);
+          this.log(this.i18n.t('log.swap', {
+            name: actor.name,
+            mine: this.i18n.cardName(mine),
+            theirs: this.i18n.cardName(theirs),
+            target: target.name,
+          }));
         }
       });
     }
@@ -766,9 +779,9 @@ export class GameEngineService {
         // IA sans cible désignée : meilleure collection complète adverse.
         const sets = target.propertySets.filter(isSetComplete);
         if (sets.length === 0) return false;
-        return targeted('deal-breaker', 'Saisie d’une collection complète', null, () => this.seizeSet(actorId, target.id, sets[0].color));
+        return targeted('deal-breaker', this.i18n.t('act.deal', { set: this.i18n.setLabel(sets[0].color) }), null, () => this.seizeSet(actorId, target.id, sets[0].color));
       }
-      return targeted('deal-breaker', `Saisie de « ${PROPERTY_SETS[color].label} »`, null, () =>
+      return targeted('deal-breaker', this.i18n.t('act.deal', { set: this.i18n.setLabel(color) }), null, () =>
         this.seizeSet(actorId, target.id, color));
     }
 
@@ -786,6 +799,6 @@ export class GameEngineService {
     }));
     this.mergeSet(actorId, set);
     this.sound.playCard();
-    this.log(`${actor.name} s'empare de la collection « ${PROPERTY_SETS[color].label} » de ${target.name} !`);
+    this.log(this.i18n.t('log.seize', { name: actor.name, set: this.i18n.setLabel(color), target: target.name }));
   }
 }

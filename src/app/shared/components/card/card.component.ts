@@ -1,6 +1,7 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { Card, PropertyColor } from '../../../core/models/card.model';
 import { PROPERTY_SETS } from '../../../core/constants/game.constants';
+import { LanguageService } from '../../../core/services/language.service';
 
 export type CardSize = 'hand' | 'table' | 'small' | 'mini';
 
@@ -11,6 +12,7 @@ export type CardSize = 'hand' | 'table' | 'small' | 'mini';
   styleUrl: './card.component.css',
 })
 export class CardComponent {
+  readonly i18n = inject(LanguageService);
   readonly card = input.required<Card>();
   readonly size = input<CardSize>('hand');
   readonly playable = input(false);
@@ -50,26 +52,32 @@ export class CardComponent {
 
   readonly typeLabel = computed(() => {
     switch (this.card().type) {
-      case 'property': return 'Propriété';
-      case 'wild-property': return 'Sauvage';
-      case 'rent': return 'Loyer';
-      case 'money': return 'Argent';
-      case 'action': return 'Action';
+      case 'property': return this.i18n.t('type.property');
+      case 'wild-property': return this.i18n.t('type.wild');
+      case 'rent': return this.i18n.t('type.rent');
+      case 'money': return this.i18n.t('type.money');
+      case 'action': return this.i18n.t('type.action');
       default: return '';
     }
   });
 
   readonly setLabel = computed(() => {
     const c = this.card();
-    if (c.type === 'property' && c.color) return PROPERTY_SETS[c.color].label;
+    // Lecture de la langue pour rendre le label réactif.
+    void this.i18n.lang();
+    if (c.type === 'property' && c.color) return this.i18n.setLabel(c.color);
     if (c.type === 'wild-property') {
-      if (c.assignedColor) return PROPERTY_SETS[c.assignedColor].label;
+      if (c.assignedColor) return this.i18n.setLabel(c.assignedColor);
       const colors = c.colors ?? [];
-      return colors.length > 3 ? 'Toutes les collections' : colors.map((x) => PROPERTY_SETS[x].label).join(' / ');
+      return colors.length > 3
+        ? this.i18n.t('set.all')
+        : colors.map((x) => this.i18n.setLabel(x)).join(' / ');
     }
     if (c.type === 'rent') {
       const colors = c.colors ?? [];
-      return colors.length === 0 ? 'Toute collection' : colors.map((x) => PROPERTY_SETS[x].label).join(' / ');
+      return colors.length === 0
+        ? this.i18n.t('set.any')
+        : colors.map((x) => this.i18n.setLabel(x)).join(' / ');
     }
     return '';
   });
@@ -90,6 +98,6 @@ export class CardComponent {
   }
 
   colorLabel(color: PropertyColor): string {
-    return PROPERTY_SETS[color].label;
+    return this.i18n.setLabel(color);
   }
 }

@@ -1,6 +1,7 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { Player, bankTotal } from '../../../core/models/player.model';
 import { CardComponent } from '../card/card.component';
+import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
   selector: 'app-player-bank',
@@ -10,6 +11,7 @@ import { CardComponent } from '../card/card.component';
   styleUrl: './player-bank.component.css',
 })
 export class PlayerBankComponent {
+  readonly i18n = inject(LanguageService);
   readonly player = input.required<Player>();
 
   readonly total = computed(() => bankTotal(this.player()));

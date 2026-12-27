@@ -1,18 +1,22 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { GameEngineService } from '../../core/services/game-engine.service';
-import { PROPERTY_SETS } from '../../core/constants/game.constants';
+import { LanguageService } from '../../core/services/language.service';
+import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-toggle.component';
+import { PropertyColor } from '../../core/models/card.model';
 import { completedSetsCount, isSetComplete } from '../../core/models/player.model';
 
 @Component({
   selector: 'app-victory',
   standalone: true,
+  imports: [LangToggleComponent],
   templateUrl: './victory.component.html',
   styleUrl: './victory.component.css',
 })
 export class VictoryComponent {
   private readonly router = inject(Router);
   readonly engine = inject(GameEngineService);
+  readonly i18n = inject(LanguageService);
 
   readonly pieces = Array.from({ length: 28 }, (_, i) => i);
 
@@ -23,9 +27,9 @@ export class VictoryComponent {
     return this.engine.getPlayer(1 - w.id);
   });
 
-  readonly winnerSets = computed(() => {
+  readonly winnerSetColors = computed<PropertyColor[]>(() => {
     const w = this.winner();
-    return w ? w.propertySets.filter(isSetComplete).map((s) => PROPERTY_SETS[s.color].label) : [];
+    return w ? w.propertySets.filter(isSetComplete).map((s) => s.color) : [];
   });
 
   readonly winnerCount = computed(() => {

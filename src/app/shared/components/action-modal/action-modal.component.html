@@ -4,114 +4,114 @@
 
       <!-- ================= SÉLECTIONS CIBLÉES ================= -->
       @if (engine.selectionRequest(); as req) {
-        <p class="modal-eyebrow">« {{ req.sourceCard.name }} »</p>
+        <p class="modal-eyebrow">« {{ i18n.cardName(req.sourceCard) }} »</p>
 
         @switch (req.kind) {
           @case ('sly') {
-            <h2>Vol du Chat du Cheshire</h2>
-            <p class="hint">Choisis une propriété de {{ foe()?.name }} (hors collection complète) à dérober.</p>
+            <h2>{{ i18n.t('modal.slyTitle') }}</h2>
+            <p class="hint">{{ i18n.t('modal.slyHint', { name: foe()?.name }) }}</p>
             <div class="card-row">
               @for (opt of slyOptions(); track opt.card.uid) {
                 <app-card [card]="opt.card" size="small" [allowFlip]="false"
                   [selected]="selectedTargetUid() === opt.card.uid"
                   (cardClick)="pickSly(opt.card.uid)" />
               } @empty {
-                <p class="empty">Aucune propriété dérobable chez l'adversaire.</p>
+                <p class="empty">{{ i18n.t('modal.emptyTarget') }}</p>
               }
             </div>
           }
           @case ('forced') {
-            <h2>Échange de Chapeaux</h2>
+            <h2>{{ i18n.t('modal.forcedTitle') }}</h2>
             @if (forcedStep() === 'target') {
-              <p class="hint">D'abord, la propriété de {{ foe()?.name }} que tu veux recevoir :</p>
+              <p class="hint">{{ i18n.t('modal.forcedStep1', { name: foe()?.name }) }}</p>
               <div class="card-row">
                 @for (opt of slyOptions(); track opt.card.uid) {
                   <app-card [card]="opt.card" size="small" [allowFlip]="false"
                     [selected]="selectedTargetUid() === opt.card.uid"
                     (cardClick)="pickForcedTarget(opt.card.uid)" />
                 } @empty {
-                  <p class="empty">Rien à échanger chez l'adversaire.</p>
+                  <p class="empty">{{ i18n.t('modal.emptySwapTarget') }}</p>
                 }
               </div>
             } @else {
-              <p class="hint">Ensuite, ta propriété à offrir en retour :</p>
+              <p class="hint">{{ i18n.t('modal.forcedStep2') }}</p>
               <div class="card-row">
                 @for (opt of ownStealable(); track opt.card.uid) {
                   <app-card [card]="opt.card" size="small" [allowFlip]="false"
                     [selected]="selectedOwnUid() === opt.card.uid"
                     (cardClick)="selectedOwnUid.set(opt.card.uid)" />
                 } @empty {
-                  <p class="empty">Tu n'as aucune propriété échangeable.</p>
+                  <p class="empty">{{ i18n.t('modal.emptyOwn') }}</p>
                 }
               </div>
-              <button type="button" class="btn-ghost" (click)="forcedStep.set('target')">← Changer de cible</button>
+              <button type="button" class="btn-ghost" (click)="forcedStep.set('target')">{{ i18n.t('modal.forcedBack') }}</button>
             }
           }
           @case ('deal-breaker') {
-            <h2>Qu'on lui coupe la tête !</h2>
-            <p class="hint">Choisis une collection complète de {{ foe()?.name }} à saisir :</p>
+            <h2>{{ i18n.t('modal.dealTitle') }}</h2>
+            <p class="hint">{{ i18n.t('modal.dealHint', { name: foe()?.name }) }}</p>
             <div class="choice-grid">
               @for (opt of colorOptions(); track opt.color) {
                 <button type="button" class="choice" [class.picked]="selectedColor() === opt.color"
                   (click)="pickColor(opt.color)">
-                  <strong>{{ meta(opt.color).label }}</strong>
-                  <span>{{ foeSetCount(opt.color) }}/{{ meta(opt.color).setSize }} cartes chez {{ foe()?.name }}</span>
+                  <strong>{{ i18n.setLabel(opt.color) }}</strong>
+                  <span>{{ i18n.t('modal.countCards', { count: foeSetCount(opt.color), size: meta(opt.color).setSize }) }} {{ i18n.t('modal.seizedFrom', { name: foe()?.name }) }}</span>
                 </button>
               } @empty {
-                <p class="empty">Aucune collection complète chez l'adversaire.</p>
+                <p class="empty">{{ i18n.t('modal.dealEmpty') }}</p>
               }
             </div>
           }
           @case ('rent') {
-            <h2>Réclamer un loyer {{ req.doubled ? '(doublé !)' : '' }}</h2>
-            <p class="hint">Choisis la collection dont tu réclames le loyer :</p>
+            <h2>{{ i18n.t(req.doubled ? 'modal.rentTitleDoubled' : 'modal.rentTitle') }}</h2>
+            <p class="hint">{{ i18n.t('modal.rentHint') }}</p>
             <div class="choice-grid">
               @for (opt of colorOptions(); track opt.color) {
                 <button type="button" class="choice" [class.picked]="selectedColor() === opt.color"
                   (click)="pickColor(opt.color)">
-                  <strong>{{ meta(opt.color).label }}</strong>
-                  <span>{{ setCount(opt.color) }}/{{ meta(opt.color).setSize }} cartes — loyer : {{ opt.amount }}M</span>
+                  <strong>{{ i18n.setLabel(opt.color) }}</strong>
+                  <span>{{ i18n.t('modal.countCards', { count: setCount(opt.color), size: meta(opt.color).setSize }) }} — {{ i18n.t('modal.rentAmount', { amount: opt.amount }) }}</span>
                 </button>
               } @empty {
-                <p class="empty">Aucune propriété assortie : le loyer sera de 0M.</p>
+                <p class="empty">{{ i18n.t('modal.rentEmpty') }}</p>
               }
             </div>
           }
           @case ('wild') {
-            <h2>Carte sauvage</h2>
-            <p class="hint">Choisis la collection où « {{ req.sourceCard.name }} » s'installe :</p>
+            <h2>{{ i18n.t('modal.wildTitle') }}</h2>
+            <p class="hint">{{ i18n.t('modal.wildHint', { name: i18n.cardName(req.sourceCard) }) }}</p>
             <div class="choice-grid">
               @for (opt of colorOptions(); track opt.color) {
                 <button type="button" class="choice" [class.picked]="selectedColor() === opt.color"
                   (click)="pickColor(opt.color)">
-                  <strong>{{ meta(opt.color).label }}</strong>
-                  <span>{{ setCount(opt.color) }}/{{ meta(opt.color).setSize }} cartes — complète à {{ meta(opt.color).setSize }}</span>
+                  <strong>{{ i18n.setLabel(opt.color) }}</strong>
+                  <span>{{ setCount(opt.color) }}/{{ meta(opt.color).setSize }} {{ i18n.t('modal.cardsWord') }} — {{ i18n.t('modal.completeAt', { size: meta(opt.color).setSize }) }}</span>
                 </button>
               }
             </div>
           }
           @case ('house') {
-            <h2>Maison de Thé</h2>
-            <p class="hint">Pose la maison sur une collection complète (+3M de loyer) :</p>
+            <h2>{{ i18n.t('modal.houseTitle') }}</h2>
+            <p class="hint">{{ i18n.t('modal.houseHint') }}</p>
             <div class="choice-grid">
               @for (opt of colorOptions(); track opt.color) {
                 <button type="button" class="choice" [class.picked]="selectedColor() === opt.color"
                   (click)="pickColor(opt.color)">
-                  <strong>{{ meta(opt.color).label }}</strong>
-                  <span>Collection complète ✓</span>
+                  <strong>{{ i18n.setLabel(opt.color) }}</strong>
+                  <span>{{ i18n.t('modal.completeOk') }}</span>
                 </button>
               }
             </div>
           }
           @case ('hotel') {
-            <h2>Hôtel du Chapelier</h2>
-            <p class="hint">Pose l'hôtel sur une maison existante (+4M de loyer) :</p>
+            <h2>{{ i18n.t('modal.hotelTitle') }}</h2>
+            <p class="hint">{{ i18n.t('modal.hotelHint') }}</p>
             <div class="choice-grid">
               @for (opt of colorOptions(); track opt.color) {
                 <button type="button" class="choice" [class.picked]="selectedColor() === opt.color"
                   (click)="pickColor(opt.color)">
-                  <strong>{{ meta(opt.color).label }}</strong>
-                  <span>Maison déjà posée ✓</span>
+                  <strong>{{ i18n.setLabel(opt.color) }}</strong>
+                  <span>{{ i18n.t('modal.hotelOk') }}</span>
                 </button>
               }
             </div>
@@ -119,57 +119,58 @@
         }
 
         <div class="actions">
-          <button type="button" class="btn-ghost" (click)="cancelSelection()">Annuler</button>
+          <button type="button" class="btn-ghost" (click)="cancelSelection()">{{ i18n.t('common.cancel') }}</button>
           <button type="button" class="btn-gold" [disabled]="!selectionValid()" (click)="confirmSelection()">
-            Confirmer
+            {{ i18n.t('common.confirm') }}
           </button>
         </div>
       }
 
       <!-- ================= RÉACTION : SOURIRE DU CHESHIRE ================= -->
       @if (engine.reactionRequest(); as req) {
-        <p class="modal-eyebrow">Le Chat sourit…</p>
+        <p class="modal-eyebrow">{{ i18n.t('reaction.eyebrow') }}</p>
         <h2>{{ req.sourceCardName }}</h2>
         <p class="hint">
-          {{ engine.getPlayer(req.actorId)?.name }} tente : <strong>{{ req.description }}</strong>.
-          Veux-tu jouer « Sourire du Cheshire » pour annuler (ou rétablir) l'action ?
+          {{ i18n.t('reaction.text', {
+            actor: engine.getPlayer(req.actorId)?.name,
+            desc: req.description,
+          }) }}
         </p>
         @if (reactionJsn(); as jsn) {
           <div class="jsn-show">
             <app-card [card]="jsn" size="table" />
           </div>
           <div class="actions">
-            <button type="button" class="btn-ghost" (click)="answerReaction(false)">Laisser passer</button>
-            <button type="button" class="btn-grin" (click)="answerReaction(true)">😼 Sourire du Cheshire !</button>
+            <button type="button" class="btn-ghost" (click)="answerReaction(false)">{{ i18n.t('reaction.letPass') }}</button>
+            <button type="button" class="btn-grin" (click)="answerReaction(true)">{{ i18n.t('reaction.play') }}</button>
           </div>
         } @else {
           <div class="actions">
-            <button type="button" class="btn-gold" (click)="answerReaction(false)">Continuer</button>
+            <button type="button" class="btn-gold" (click)="answerReaction(false)">{{ i18n.t('common.continue') }}</button>
           </div>
         }
       }
 
       <!-- ================= PAIEMENT (sans monnaie rendue) ================= -->
       @if (engine.paymentRequest(); as req) {
-        <p class="modal-eyebrow">La dette, ma chère…</p>
-        <h2>Payer {{ req.amount }}M à {{ engine.getPlayer(req.creditorId)?.name }}</h2>
+        <p class="modal-eyebrow">{{ i18n.t('payment.eyebrow') }}</p>
+        <h2>{{ i18n.t('payment.title', { amount: req.amount, name: engine.getPlayer(req.creditorId)?.name }) }}</h2>
         <p class="hint">
-          Motif : {{ req.reason }}. Choisis tes cartes à verser —
-          <strong>aucune monnaie n'est rendue</strong> : un surpaiement est perdu pour toi.
+          {{ i18n.t('payment.hint', { reason: req.reason }) }}
           @if (propertyPaymentLocked()) {
-            Ta banque ({{ paymentBankTotal() }}M) suffit : les propriétés sont verrouillées.
+            {{ i18n.t('payment.bankLock', { bank: paymentBankTotal() }) }}
           }
         </p>
 
         <div class="pay-summary">
-          <span>Offert : <strong>{{ paymentSelectedTotal() }}M</strong></span>
-          <span>Reste dû :
+          <span>{{ i18n.t('payment.offered', { total: paymentSelectedTotal() }) }}</span>
+          <span>{{ i18n.t('payment.remaining') }}
             <strong [class.overpaid]="paymentSelectedTotal() >= req.amount">
               {{ paymentSelectedTotal() >= req.amount ? '0M ✓' : (req.amount - paymentSelectedTotal()) + 'M' }}
             </strong>
           </span>
           @if (paymentTotalAssets() < req.amount) {
-            <span class="warn">Tu n'as que {{ paymentTotalAssets() }}M au total : tu dois tout verser.</span>
+            <span class="warn">{{ i18n.t('payment.allIn', { total: paymentTotalAssets() }) }}</span>
           }
         </div>
 
@@ -182,28 +183,28 @@
               <app-card [card]="cand.card" size="mini" [allowFlip]="false"
                 [selected]="paymentSelected().includes(cand.card.uid)" />
               <span class="pay-info">
-                <strong>{{ cand.card.name }}</strong>
+                <strong>{{ i18n.cardName(cand.card) }}</strong>
                 <small>{{ cand.zoneLabel }} · {{ cand.card.value }}M</small>
               </span>
               <span class="pay-check">{{ paymentSelected().includes(cand.card.uid) ? '✓' : '' }}</span>
             </button>
           } @empty {
-            <p class="empty">Aucun bien à verser.</p>
+            <p class="empty">{{ i18n.t('payment.empty') }}</p>
           }
         </div>
 
         <div class="actions">
           <button type="button" class="btn-gold" [disabled]="!paymentValid()" (click)="confirmPayment()">
-            Payer {{ paymentSelectedTotal() }}M
+            {{ i18n.t('payment.payBtn', { total: paymentSelectedTotal() }) }}
           </button>
         </div>
       }
 
       <!-- ================= DÉFAUSSE (limite de 7) ================= -->
       @if (engine.discardRequest(); as req) {
-        <p class="modal-eyebrow">Trop de cartes au goûter !</p>
-        <h2>Défausser {{ req.count }} carte(s)</h2>
-        <p class="hint">En fin de tour, tu ne peux garder que 7 cartes. Choisis-en {{ req.count }} à défausser ({{ discardSelected().length }}/{{ req.count }} choisies).</p>
+        <p class="modal-eyebrow">{{ i18n.t('discard.eyebrow') }}</p>
+        <h2>{{ i18n.t('discard.title', { count: req.count }) }}</h2>
+        <p class="hint">{{ i18n.t('discard.hint', { count: req.count, chosen: discardSelected().length }) }}</p>
         <div class="card-row">
           @for (card of me()?.hand ?? []; track card.uid) {
             <app-card [card]="card" size="small" [allowFlip]="false"
@@ -213,7 +214,7 @@
         </div>
         <div class="actions">
           <button type="button" class="btn-gold" [disabled]="!discardValid()" (click)="confirmDiscard()">
-            Défausser {{ req.count }} carte(s)
+            {{ i18n.t('discard.btn', { count: req.count }) }}
           </button>
         </div>
       }

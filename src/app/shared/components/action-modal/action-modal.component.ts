@@ -4,6 +4,7 @@ import { Card, PropertyColor, isJustSayNo } from '../../../core/models/card.mode
 import { PROPERTY_SETS } from '../../../core/constants/game.constants';
 import { bankTotal, isSetComplete, playerTotalAssets, stealableCards } from '../../../core/models/player.model';
 import { CardComponent } from '../card/card.component';
+import { LanguageService } from '../../../core/services/language.service';
 
 interface PaymentCandidate {
   card: Card;
@@ -20,6 +21,7 @@ interface PaymentCandidate {
 })
 export class ActionModalComponent {
   readonly engine = inject(GameEngineService);
+  readonly i18n = inject(LanguageService);
 
   // ---- Sélection (vol, échange, casse, loyer, sauvage, maison/hôtel) ----
   readonly selectedColor = signal<PropertyColor | null>(null);
@@ -164,11 +166,11 @@ export class ActionModalComponent {
     const payer = this.engine.getPlayer(req.payerId);
     if (!payer) return [];
     const bank: PaymentCandidate[] = payer.bank.map((card) => ({
-      card, zone: 'bank', zoneLabel: 'Banque',
+      card, zone: 'bank', zoneLabel: this.i18n.lang() === 'en' ? 'Bank' : 'Banque',
     }));
     const props: PaymentCandidate[] = payer.propertySets.flatMap((s) =>
       s.cards.map((card) => ({
-        card, zone: 'property' as const, zoneLabel: PROPERTY_SETS[s.color].label,
+        card, zone: 'property' as const, zoneLabel: this.i18n.setLabel(s.color),
       })));
     return [...bank, ...props];
   });

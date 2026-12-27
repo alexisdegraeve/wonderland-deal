@@ -1,0 +1,4 @@
+<div class="lang-toggle" role="group" aria-label="Language / Langue">
+  <button type="button" [class.active]="i18n.lang() === 'fr'" (click)="i18n.setLang('fr')">FR</button>
+  <button type="button" [class.active]="i18n.lang() === 'en'" (click)="i18n.setLang('en')">EN</button>
+</div>

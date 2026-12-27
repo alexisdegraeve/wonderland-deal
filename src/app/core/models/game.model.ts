@@ -68,9 +68,17 @@ export interface GameSnapshot {
   settings: GameSettings;
 }
 
-export const OPPONENT_PERSONAS: { name: string; avatar: Player['avatar']; trait: string }[] = [
-  { name: 'Chat du Cheshire', avatar: 'cheshire', trait: 'Sourit beaucoup. Annule souvent tes sales coups.' },
-  { name: 'Chapelier Fou', avatar: 'hatter', trait: 'Agité, adore les échanges de chapeaux.' },
-  { name: 'Reine de Cœur', avatar: 'queen', trait: 'Réclame des loyers élevés. Gare à ses décrets.' },
-  { name: 'Lapin Blanc', avatar: 'rabbit', trait: 'Toujours pressé, pioche sans relâche.' },
+export interface OpponentPersona {
+  name: string;
+  nameEn: string;
+  avatar: Player['avatar'];
+  trait: string;
+  traitEn: string;
+}
+
+export const OPPONENT_PERSONAS: OpponentPersona[] = [
+  { name: 'Chat du Cheshire', nameEn: 'Cheshire Cat', avatar: 'cheshire', trait: 'Sourit beaucoup. Annule souvent tes sales coups.', traitEn: 'Smiles a lot. Often cancels your nasty tricks.' },
+  { name: 'Chapelier Fou', nameEn: 'Mad Hatter', avatar: 'hatter', trait: 'Agité, adore les échanges de chapeaux.', traitEn: 'Restless, loves swapping hats.' },
+  { name: 'Reine de Cœur', nameEn: 'Queen of Hearts', avatar: 'queen', trait: 'Réclame des loyer élevés. Gare à ses décrets.', traitEn: 'Demands steep rents. Beware her decrees.' },
+  { name: 'Lapin Blanc', nameEn: 'White Rabbit', avatar: 'rabbit', trait: 'Toujours pressé, pioche sans relâche.', traitEn: 'Always in a hurry, draws cards relentlessly.' },
 ];

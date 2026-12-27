@@ -8,16 +8,19 @@ import { CardComponent } from '../../shared/components/card/card.component';
 import { PropertySetComponent } from '../../shared/components/property-set/property-set.component';
 import { PlayerBankComponent } from '../../shared/components/player-bank/player-bank.component';
 import { ActionModalComponent } from '../../shared/components/action-modal/action-modal.component';
+import { LangToggleComponent } from '../../shared/components/lang-toggle/lang-toggle.component';
+import { LanguageService } from '../../core/services/language.service';
 
 @Component({
   selector: 'app-board',
   standalone: true,
-  imports: [CardComponent, PropertySetComponent, PlayerBankComponent, ActionModalComponent],
+  imports: [CardComponent, PropertySetComponent, PlayerBankComponent, ActionModalComponent, LangToggleComponent],
   templateUrl: './board.component.html',
   styleUrl: './board.component.css',
 })
 export class BoardComponent implements OnInit {
   readonly engine = inject(GameEngineService);
+  readonly i18n = inject(LanguageService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 

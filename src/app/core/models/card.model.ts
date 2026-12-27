@@ -19,6 +19,9 @@ export type ArtKey =
 export interface CardDefinition {
   id: string;
   name: string;
+  /** Variante anglaise (le champ `name` reste la version française). */
+  nameEn?: string;
+  descriptionEn?: string;
   type: CardType;
   value: number;
   art: ArtKey;

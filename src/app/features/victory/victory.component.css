@@ -44,6 +44,8 @@
   color: #fff8e7;
 }
 
+.lang-row { text-align: right; margin-bottom: 4px; }
+
 .eyebrow { font-style: italic; color: #cbbd95; font-family: Georgia, serif; }
 
 .crown-big {

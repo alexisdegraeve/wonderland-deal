@@ -1,0 +1,25 @@
+:host { display: inline-block; }
+
+.lang-toggle {
+  display: inline-flex;
+  border: 2px solid rgba(185, 143, 29, 0.8);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 250, 240, 0.92);
+}
+
+.lang-toggle button {
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.78rem;
+  border: 0;
+  background: transparent;
+  color: #7a6240;
+  padding: 6px 13px;
+  cursor: pointer;
+}
+
+.lang-toggle button.active {
+  background: linear-gradient(180deg, #ffd970, #e0a92e);
+  color: #4a3503;
+}

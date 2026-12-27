@@ -3,10 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { Card, CardDeckFile, CardDefinition } from '../models/card.model';
 import { DECK_TOTAL } from '../constants/game.constants';
+import { LanguageService } from './language.service';
 
 @Injectable({ providedIn: 'root' })
 export class DeckService {
   private readonly http = inject(HttpClient);
+  private readonly i18n = inject(LanguageService);
   private uidSeq = 0;
 
   readonly definitions = signal<CardDefinition[]>([]);
@@ -23,13 +25,13 @@ export class DeckService {
       );
       if (!file || file.cards.length !== DECK_TOTAL || file.total !== DECK_TOTAL) {
         throw new Error(
-          `Deck invalide : ${file?.cards.length ?? 0} cartes lues, ${DECK_TOTAL} attendues.`,
+          this.i18n.t('deck.invalid', { count: file?.cards.length ?? 0, expected: DECK_TOTAL }),
         );
       }
       this.definitions.set(file.cards);
       return file.cards;
     } catch (e) {
-      this.loadError.set(e instanceof Error ? e.message : 'Chargement du deck impossible.');
+      this.loadError.set(e instanceof Error ? e.message : this.i18n.t('deck.loadFailed'));
       throw e;
     } finally {
       this.loading.set(false);

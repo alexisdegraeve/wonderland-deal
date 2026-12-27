@@ -6,41 +6,44 @@
   </div>
 
   <main class="victory">
-    <p class="eyebrow">Off with their head — enfin, presque…</p>
+    <div class="lang-row"><app-lang-toggle /></div>
+    <p class="eyebrow">{{ i18n.t('victory.eyebrow') }}</p>
     <div class="crown-big">👑</div>
-    <h1>{{ w.name }} règne sur Wonderland !</h1>
+    <h1>{{ i18n.t('victory.title', { name: w.name }) }}</h1>
     <p class="subtitle">
       @if (w.id === 0) {
-        Tu as réuni {{ winnerCount() }} collections complètes avant {{ loser()?.name }} ({{ loserCount() }}).
-        Le goûter est à toi, et la Reine boude dans son coin.
+        {{ i18n.t('victory.winText', { count: winnerCount(), loser: loser()?.name, loserCount: loserCount() }) }}
       } @else {
-        {{ loser()?.name }} t'a devancé avec {{ winnerCount() }} collections complètes.
-        Le Chat ricane, mais le thé sera toujours chaud pour une revanche.
+        {{ i18n.t('victory.loseText', { winner: w.name, count: winnerCount() }) }}
       }
     </p>
 
     <section class="card-panel">
-      <h2>Collections de la victoire</h2>
+      <h2>{{ i18n.t('victory.setsTitle') }}</h2>
       <ul>
-        @for (label of winnerSets(); track label) {
-          <li>🫖 {{ label }}</li>
+        @for (color of winnerSetColors(); track color) {
+          <li>🫖 {{ i18n.setLabel(color) }}</li>
         }
       </ul>
       <p class="stats">
-        Partie close après {{ engine.turnCount() }} tours · paquet restant : {{ engine.deck().length }} cartes ·
-        défausse : {{ engine.discardPile().length }} cartes
+        {{ i18n.t('victory.stats', {
+          turns: engine.turnCount(),
+          deck: engine.deck().length,
+          discard: engine.discardPile().length,
+        }) }}
       </p>
     </section>
 
     <div class="cta-row">
-      <button type="button" class="btn-launch" (click)="replay()">↺ Une revanche ?</button>
-      <button type="button" class="btn-ghost-light" (click)="home()">⌂ Retour à l'accueil</button>
+      <button type="button" class="btn-launch" (click)="replay()">{{ i18n.t('victory.replay') }}</button>
+      <button type="button" class="btn-ghost-light" (click)="home()">{{ i18n.t('victory.home') }}</button>
     </div>
   </main>
 } @else {
   <main class="victory">
-    <h1>Aucune couronne pour l'instant…</h1>
-    <p class="subtitle">La partie n'est pas terminée — ou n'a pas encore commencé.</p>
-    <button type="button" class="btn-launch" (click)="home()">⌂ Aller à la table</button>
+    <div class="lang-row"><app-lang-toggle /></div>
+    <h1>{{ i18n.t('victory.noCrown') }}</h1>
+    <p class="subtitle">{{ i18n.t('victory.noCrownSub') }}</p>
+    <button type="button" class="btn-launch" (click)="home()">{{ i18n.t('victory.toTable') }}</button>
   </main>
 }

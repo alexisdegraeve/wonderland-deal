@@ -6,6 +6,8 @@
   padding: 28px 18px 48px;
 }
 
+.lang-row { text-align: right; margin-bottom: 6px; }
+
 .hero { text-align: center; }
 
 .eyebrow {

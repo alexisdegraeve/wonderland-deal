@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#fff8ee"/><stop offset="100%" stop-color="#ecdcc4"/></radialGradient>
+  <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8c88a"/><stop offset="100%" stop-color="#c49a5a"/></linearGradient>
+  <linearGradient id="fur2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5deb8"/><stop offset="100%" stop-color="#d8b888"/></linearGradient>
+  <linearGradient id="earIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffdcd0"/><stop offset="100%" stop-color="#f0b8a8"/></linearGradient>
+  <radialGradient id="cheek" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f2a8a0" stop-opacity=".8"/><stop offset="100%" stop-color="#f2a8a0" stop-opacity="0"/></radialGradient>
+  <filter id="s" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<!-- ears -->
+<g filter="url(#s)">
+  <g transform="rotate(-15 75 55)"><ellipse cx="75" cy="48" rx="15" ry="44" fill="url(#fur)" stroke="#9a7038" stroke-width="1.5"/><ellipse cx="75" cy="52" rx="8" ry="32" fill="url(#earIn)"/></g>
+  <g transform="rotate(18 125 55)"><ellipse cx="125" cy="48" rx="15" ry="44" fill="url(#fur)" stroke="#9a7038" stroke-width="1.5"/><ellipse cx="125" cy="52" rx="8" ry="32" fill="url(#earIn)"/></g>
+</g>
+<!-- body / jacket suggestion -->
+<g filter="url(#s)">
+  <path d="M60 132c-8 12-14 30-12 48h104c2-18-4-36-12-48l-10-12H70z" fill="#7a9a6a" stroke="#4f6a42" stroke-width="1.5"/>
+  <path d="M100 120l-12 26 12 28 12-28z" fill="#f5edd8" stroke="#d8c9a8" stroke-width="1"/>
+  <path d="M88 128l12 8 12-8-2 10-10 5-10-5z" fill="#d8a060" stroke="#a07030" stroke-width="1"/>
+</g>
+<!-- head -->
+<g filter="url(#s)">
+  <ellipse cx="100" cy="100" rx="38" ry="34" fill="url(#fur)" stroke="#9a7038" stroke-width="1.5"/>
+  <ellipse cx="68" cy="106" rx="11" ry="9" fill="url(#fur2)"/>
+  <ellipse cx="132" cy="106" rx="11" ry="9" fill="url(#fur2)"/>
+  <ellipse cx="100" cy="112" rx="20" ry="15" fill="#fbf2e4"/>
+  <ellipse cx="78" cy="108" rx="7" ry="4.5" fill="url(#cheek)"/>
+  <ellipse cx="122" cy="108" rx="7" ry="4.5" fill="url(#cheek)"/>
+  <!-- wild eyes -->
+  <circle cx="85" cy="96" r="7" fill="#fff" stroke="#8a7a5a" stroke-width="1"/>
+  <circle cx="115" cy="96" r="7" fill="#fff" stroke="#8a7a5a" stroke-width="1"/>
+  <circle cx="87" cy="97" r="4" fill="#c4883a"/>
+  <circle cx="117" cy="97" r="4" fill="#c4883a"/>
+  <circle cx="87.5" cy="97.5" r="2.3" fill="#2a2018"/>
+  <circle cx="117.5" cy="97.5" r="2.3" fill="#2a2018"/>
+  <circle cx="88.8" cy="95.5" r="1.5" fill="#fff"/>
+  <circle cx="118.8" cy="95.5" r="1.5" fill="#fff"/>
+  <!-- bushy brows -->
+  <path d="M74 86q10-8 20-2" fill="none" stroke="#8a6430" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M106 84q10-6 20 2" fill="none" stroke="#8a6430" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- nose & mouth -->
+  <path d="M95 108q5-4 10 0q-2 5-5 6q-3-1-5-6z" fill="#d89888" stroke="#b07060" stroke-width="1"/>
+  <path d="M100 114v4M100 118q-6 6-10 2M100 118q6 6 10 2" fill="none" stroke="#9a7a6a" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- teeth showing a bit -->
+  <path d="M97 122v4M103 122v4" stroke="#e8dcc8" stroke-width="2" stroke-linecap="round"/>
+  <!-- whiskers -->
+  <g stroke="#c9b090" stroke-width="1.2" stroke-linecap="round">
+    <path d="M58 104l20 4M56 112l22 0M58 120l20-4"/>
+    <path d="M142 104l-20 4M144 112l-22 0M142 120l-20-4"/>
+  </g>
+</g>
+<!-- teacup prop -->
+<g filter="url(#s)" transform="translate(140 145)">
+  <path d="M-18 0h36v6a18 12 0 0 1-36 0z" fill="#f6f0e4" stroke="#b8a888" stroke-width="1.2"/>
+  <path d="M18 4q10 2 6 10-2 6-10 4" fill="none" stroke="#b8a888" stroke-width="2"/>
+  <ellipse cx="0" cy="0" rx="18" ry="5" fill="#fffaf2" stroke="#b8a888" stroke-width="1"/>
+  <path d="M-8 -4q3-8 0-12M0 -5q3-8 0-12M8 -4q3-8 0-12" stroke="#c9dde8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g>
+</svg>

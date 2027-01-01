@@ -17,7 +17,8 @@
       "art": "rabbit",
       "description": "Propriété brown — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "White Rabbit's Burrow",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "brown-2",
@@ -33,7 +34,8 @@
       "art": "door",
       "description": "Propriété brown — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Gatehouse Madrigal",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/door.svg"
     },
     {
       "id": "light-blue-1",
@@ -50,7 +52,8 @@
       "art": "lake",
       "description": "Propriété light-blue — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Shore of Tears",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/lake.svg"
     },
     {
       "id": "light-blue-2",
@@ -67,7 +70,8 @@
       "art": "lake",
       "description": "Propriété light-blue — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Ducks' Bench",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/lake.svg"
     },
     {
       "id": "light-blue-3",
@@ -84,7 +88,8 @@
       "art": "lake",
       "description": "Propriété light-blue — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Mouse's Fountain",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/lake.svg"
     },
     {
       "id": "pink-1",
@@ -101,7 +106,8 @@
       "art": "rose",
       "description": "Propriété pink — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "White Rose Garden",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/rose.svg"
     },
     {
       "id": "pink-2",
@@ -118,7 +124,8 @@
       "art": "queen",
       "description": "Propriété pink — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Red Rose Garden",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/queen.svg"
     },
     {
       "id": "pink-3",
@@ -135,7 +142,8 @@
       "art": "rose",
       "description": "Propriété pink — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Avenue of Roses",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/rose.svg"
     },
     {
       "id": "orange-1",
@@ -152,7 +160,8 @@
       "art": "table",
       "description": "Propriété orange — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Mad Hatter's Table",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/table.svg"
     },
     {
       "id": "orange-2",
@@ -169,7 +178,8 @@
       "art": "hare",
       "description": "Propriété orange — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "March Hare's Armchair",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/hare.svg"
     },
     {
       "id": "orange-3",
@@ -186,7 +196,8 @@
       "art": "dormouse",
       "description": "Propriété orange — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Dormouse's Teapot",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/dormouse.svg"
     },
     {
       "id": "red-1",
@@ -203,7 +214,8 @@
       "art": "queen",
       "description": "Propriété red — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Queen of Hearts' Throne",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/queen.svg"
     },
     {
       "id": "red-2",
@@ -220,7 +232,8 @@
       "art": "cardsoldier",
       "description": "Propriété red — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Knave of Hearts' Tower",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/cardsoldier.svg"
     },
     {
       "id": "red-3",
@@ -237,7 +250,8 @@
       "art": "croquet",
       "description": "Propriété red — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Croquet Court",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/croquet.svg"
     },
     {
       "id": "yellow-1",
@@ -254,7 +268,8 @@
       "art": "croquet",
       "description": "Propriété yellow — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Flamingo Mallet",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/croquet.svg"
     },
     {
       "id": "yellow-2",
@@ -271,7 +286,8 @@
       "art": "croquet",
       "description": "Propriété yellow — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Hedgehog Ball",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/croquet.svg"
     },
     {
       "id": "yellow-3",
@@ -288,7 +304,8 @@
       "art": "croquet",
       "description": "Propriété yellow — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Croquet Arch",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/croquet.svg"
     },
     {
       "id": "green-1",
@@ -305,7 +322,8 @@
       "art": "caterpillar",
       "description": "Propriété green — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Caterpillar's Mushroom",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/caterpillar.svg"
     },
     {
       "id": "green-2",
@@ -322,7 +340,8 @@
       "art": "cheshire",
       "description": "Propriété green — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Cheshire Cat's Tree",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/cheshire.svg"
     },
     {
       "id": "green-3",
@@ -339,7 +358,8 @@
       "art": "mushroom",
       "description": "Propriété green — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Lizard's Clearing",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/mushroom.svg"
     },
     {
       "id": "dark-blue-1",
@@ -355,7 +375,8 @@
       "art": "pocketwatch",
       "description": "Propriété dark-blue — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Clock Tower",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/pocketwatch.svg"
     },
     {
       "id": "dark-blue-2",
@@ -371,7 +392,8 @@
       "art": "queen",
       "description": "Propriété dark-blue — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Castle Dungeon",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/queen.svg"
     },
     {
       "id": "railroad-1",
@@ -389,7 +411,8 @@
       "art": "train",
       "description": "Propriété railroad — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Mirror Station",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/train.svg"
     },
     {
       "id": "railroad-2",
@@ -407,7 +430,8 @@
       "art": "train",
       "description": "Propriété railroad — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Hatter's Locomotive",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/train.svg"
     },
     {
       "id": "railroad-3",
@@ -425,7 +449,8 @@
       "art": "hare",
       "description": "Propriété railroad — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Hare's Carriage",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/hare.svg"
     },
     {
       "id": "railroad-4",
@@ -443,7 +468,8 @@
       "art": "train",
       "description": "Propriété railroad — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Smokeless Passage",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/train.svg"
     },
     {
       "id": "utility-1",
@@ -459,7 +485,8 @@
       "art": "factory",
       "description": "Propriété utility — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Hat Factory",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/factory.svg"
     },
     {
       "id": "utility-2",
@@ -475,7 +502,8 @@
       "art": "factory",
       "description": "Propriété utility — place-la sur ton plateau pour compléter la collection.",
       "nameEn": "Pepper Mill",
-      "descriptionEn": "Property — place it on your board to complete the set."
+      "descriptionEn": "Property — place it on your board to complete the set.",
+      "image": "assets/art/factory.svg"
     },
     {
       "id": "wild-arc-en-ciel-1",
@@ -497,7 +525,8 @@
       "art": "door",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Rainbow Passage",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/door.svg"
     },
     {
       "id": "wild-chevauche-1",
@@ -511,7 +540,8 @@
       "art": "train",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Curious Tunnel",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/train.svg"
     },
     {
       "id": "wild-chevauche-2",
@@ -525,7 +555,8 @@
       "art": "train",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Track Bridge",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/train.svg"
     },
     {
       "id": "wild-chevauche-3",
@@ -539,7 +570,8 @@
       "art": "train",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Junction Station",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/train.svg"
     },
     {
       "id": "wild-chevauche-4",
@@ -553,7 +585,8 @@
       "art": "train",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Enchanted Switchyard",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/train.svg"
     },
     {
       "id": "wild-tour-bois-1",
@@ -567,7 +600,8 @@
       "art": "mushroom",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Woodland Tower",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/mushroom.svg"
     },
     {
       "id": "wild-tour-bois-2",
@@ -581,7 +615,8 @@
       "art": "mushroom",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Mushroom Castle",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/mushroom.svg"
     },
     {
       "id": "wild-lac-roses-1",
@@ -595,7 +630,8 @@
       "art": "rose",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Lake of Roses",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/rose.svg"
     },
     {
       "id": "wild-lac-roses-2",
@@ -609,7 +645,8 @@
       "art": "rose",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Garden of Tears",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/rose.svg"
     },
     {
       "id": "wild-arche-royale-1",
@@ -623,7 +660,8 @@
       "art": "croquet",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Queen's Arch",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/croquet.svg"
     },
     {
       "id": "wild-arche-royale-2",
@@ -637,7 +675,8 @@
       "art": "croquet",
       "description": "Carte sauvage : choisis la collection où elle s’installe.",
       "nameEn": "Royal Croquet",
-      "descriptionEn": "Wild card: choose the set where it settles."
+      "descriptionEn": "Wild card: choose the set where it settles.",
+      "image": "assets/art/croquet.svg"
     },
     {
       "id": "rent-wild-1",
@@ -648,7 +687,8 @@
       "art": "queen",
       "description": "Loyer : choisis une de tes collections et réclame son loyer.",
       "nameEn": "Wonderland Rent",
-      "descriptionEn": "Rent: choose one of your sets and collect its rent."
+      "descriptionEn": "Rent: choose one of your sets and collect its rent.",
+      "image": "assets/art/queen.svg"
     },
     {
       "id": "rent-wild-2",
@@ -659,7 +699,8 @@
       "art": "queen",
       "description": "Loyer : choisis une de tes collections et réclame son loyer.",
       "nameEn": "Wonderland Rent",
-      "descriptionEn": "Rent: choose one of your sets and collect its rent."
+      "descriptionEn": "Rent: choose one of your sets and collect its rent.",
+      "image": "assets/art/queen.svg"
     },
     {
       "id": "rent-wild-3",
@@ -670,7 +711,8 @@
       "art": "queen",
       "description": "Loyer : choisis une de tes collections et réclame son loyer.",
       "nameEn": "Wonderland Rent",
-      "descriptionEn": "Rent: choose one of your sets and collect its rent."
+      "descriptionEn": "Rent: choose one of your sets and collect its rent.",
+      "image": "assets/art/queen.svg"
     },
     {
       "id": "rent-brown-lightblue-1",
@@ -684,7 +726,8 @@
       "art": "rabbit",
       "description": "Loyer : choisis une de ces deux collections que tu possèdes (liées par la carte) et réclame son loyer.",
       "nameEn": "Meadows & Shores Rent",
-      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent."
+      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "rent-brown-lightblue-2",
@@ -698,7 +741,8 @@
       "art": "rabbit",
       "description": "Loyer : choisis une de ces deux collections que tu possèdes (liées par la carte) et réclame son loyer.",
       "nameEn": "Meadows & Shores Rent",
-      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent."
+      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "rent-pink-orange-1",
@@ -712,7 +756,8 @@
       "art": "table",
       "description": "Loyer : choisis une de ces deux collections que tu possèdes (liées par la carte) et réclame son loyer.",
       "nameEn": "Tea Party Rent",
-      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent."
+      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent.",
+      "image": "assets/art/table.svg"
     },
     {
       "id": "rent-pink-orange-2",
@@ -726,7 +771,8 @@
       "art": "table",
       "description": "Loyer : choisis une de ces deux collections que tu possèdes (liées par la carte) et réclame son loyer.",
       "nameEn": "Tea Party Rent",
-      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent."
+      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent.",
+      "image": "assets/art/table.svg"
     },
     {
       "id": "rent-red-yellow-1",
@@ -740,7 +786,8 @@
       "art": "croquet",
       "description": "Loyer : choisis une de ces deux collections que tu possèdes (liées par la carte) et réclame son loyer.",
       "nameEn": "Royal Croquet Rent",
-      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent."
+      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent.",
+      "image": "assets/art/croquet.svg"
     },
     {
       "id": "rent-red-yellow-2",
@@ -754,7 +801,8 @@
       "art": "croquet",
       "description": "Loyer : choisis une de ces deux collections que tu possèdes (liées par la carte) et réclame son loyer.",
       "nameEn": "Royal Croquet Rent",
-      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent."
+      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent.",
+      "image": "assets/art/croquet.svg"
     },
     {
       "id": "rent-green-darkblue-1",
@@ -768,7 +816,8 @@
       "art": "caterpillar",
       "description": "Loyer : choisis une de ces deux collections que tu possèdes (liées par la carte) et réclame son loyer.",
       "nameEn": "Woodland Castle Rent",
-      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent."
+      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent.",
+      "image": "assets/art/caterpillar.svg"
     },
     {
       "id": "rent-green-darkblue-2",
@@ -782,7 +831,8 @@
       "art": "caterpillar",
       "description": "Loyer : choisis une de ces deux collections que tu possèdes (liées par la carte) et réclame son loyer.",
       "nameEn": "Woodland Castle Rent",
-      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent."
+      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent.",
+      "image": "assets/art/caterpillar.svg"
     },
     {
       "id": "rent-railroad-utility-1",
@@ -796,7 +846,8 @@
       "art": "factory",
       "description": "Loyer : choisis une de ces deux collections que tu possèdes (liées par la carte) et réclame son loyer.",
       "nameEn": "Workshops & Railways Rent",
-      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent."
+      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent.",
+      "image": "assets/art/factory.svg"
     },
     {
       "id": "rent-railroad-utility-2",
@@ -810,7 +861,8 @@
       "art": "factory",
       "description": "Loyer : choisis une de ces deux collections que tu possèdes (liées par la carte) et réclame son loyer.",
       "nameEn": "Workshops & Railways Rent",
-      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent."
+      "descriptionEn": "Rent: choose one of these two sets you own (linked by this card) and collect its rent.",
+      "image": "assets/art/factory.svg"
     },
     {
       "id": "pass-go-1",
@@ -821,7 +873,8 @@
       "art": "rabbit",
       "description": "Le Lapin Blanc t’empresse : pioche 2 cartes.",
       "nameEn": "Draw 2 Cards",
-      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards."
+      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "pass-go-2",
@@ -832,7 +885,8 @@
       "art": "rabbit",
       "description": "Le Lapin Blanc t’empresse : pioche 2 cartes.",
       "nameEn": "Draw 2 Cards",
-      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards."
+      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "pass-go-3",
@@ -843,7 +897,8 @@
       "art": "rabbit",
       "description": "Le Lapin Blanc t’empresse : pioche 2 cartes.",
       "nameEn": "Draw 2 Cards",
-      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards."
+      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "pass-go-4",
@@ -854,7 +909,8 @@
       "art": "rabbit",
       "description": "Le Lapin Blanc t’empresse : pioche 2 cartes.",
       "nameEn": "Draw 2 Cards",
-      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards."
+      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "pass-go-5",
@@ -865,7 +921,8 @@
       "art": "rabbit",
       "description": "Le Lapin Blanc t’empresse : pioche 2 cartes.",
       "nameEn": "Draw 2 Cards",
-      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards."
+      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "pass-go-6",
@@ -876,7 +933,8 @@
       "art": "rabbit",
       "description": "Le Lapin Blanc t’empresse : pioche 2 cartes.",
       "nameEn": "Draw 2 Cards",
-      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards."
+      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "pass-go-7",
@@ -887,7 +945,8 @@
       "art": "rabbit",
       "description": "Le Lapin Blanc t’empresse : pioche 2 cartes.",
       "nameEn": "Draw 2 Cards",
-      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards."
+      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "pass-go-8",
@@ -898,7 +957,8 @@
       "art": "rabbit",
       "description": "Le Lapin Blanc t’empresse : pioche 2 cartes.",
       "nameEn": "Draw 2 Cards",
-      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards."
+      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "pass-go-9",
@@ -909,7 +969,8 @@
       "art": "rabbit",
       "description": "Le Lapin Blanc t’empresse : pioche 2 cartes.",
       "nameEn": "Draw 2 Cards",
-      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards."
+      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "pass-go-10",
@@ -920,7 +981,8 @@
       "art": "rabbit",
       "description": "Le Lapin Blanc t’empresse : pioche 2 cartes.",
       "nameEn": "Draw 2 Cards",
-      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards."
+      "descriptionEn": "The White Rabbit hurries you along: draw 2 cards.",
+      "image": "assets/art/rabbit.svg"
     },
     {
       "id": "sly-deal-1",
@@ -931,7 +993,8 @@
       "art": "cheshire",
       "description": "Vole une propriété adverse (hors collection complète). L’adversaire peut jouer « Sourire du Cheshire ».",
       "nameEn": "Cheshire Cat's Snatch",
-      "descriptionEn": "Steal an opponent’s property (not from a complete set). The opponent may play the “Cheshire Smile”."
+      "descriptionEn": "Steal an opponent’s property (not from a complete set). The opponent may play the “Cheshire Smile”.",
+      "image": "assets/art/cheshire.svg"
     },
     {
       "id": "sly-deal-2",
@@ -942,7 +1005,8 @@
       "art": "cheshire",
       "description": "Vole une propriété adverse (hors collection complète). L’adversaire peut jouer « Sourire du Cheshire ».",
       "nameEn": "Cheshire Cat's Snatch",
-      "descriptionEn": "Steal an opponent’s property (not from a complete set). The opponent may play the “Cheshire Smile”."
+      "descriptionEn": "Steal an opponent’s property (not from a complete set). The opponent may play the “Cheshire Smile”.",
+      "image": "assets/art/cheshire.svg"
     },
     {
       "id": "sly-deal-3",
@@ -953,7 +1017,8 @@
       "art": "cheshire",
       "description": "Vole une propriété adverse (hors collection complète). L’adversaire peut jouer « Sourire du Cheshire ».",
       "nameEn": "Cheshire Cat's Snatch",
-      "descriptionEn": "Steal an opponent’s property (not from a complete set). The opponent may play the “Cheshire Smile”."
+      "descriptionEn": "Steal an opponent’s property (not from a complete set). The opponent may play the “Cheshire Smile”.",
+      "image": "assets/art/cheshire.svg"
     },
     {
       "id": "forced-deal-1",
@@ -964,7 +1029,8 @@
       "art": "hatter",
       "description": "Échange une de tes propriétés contre une de l’adversaire (hors collections complètes).",
       "nameEn": "Hat Swap",
-      "descriptionEn": "Swap one of your properties for an opponent’s (not from complete sets)."
+      "descriptionEn": "Swap one of your properties for an opponent’s (not from complete sets).",
+      "image": "assets/art/hatter.svg"
     },
     {
       "id": "forced-deal-2",
@@ -975,7 +1041,8 @@
       "art": "hatter",
       "description": "Échange une de tes propriétés contre une de l’adversaire (hors collections complètes).",
       "nameEn": "Hat Swap",
-      "descriptionEn": "Swap one of your properties for an opponent’s (not from complete sets)."
+      "descriptionEn": "Swap one of your properties for an opponent’s (not from complete sets).",
+      "image": "assets/art/hatter.svg"
     },
     {
       "id": "forced-deal-3",
@@ -986,7 +1053,8 @@
       "art": "hatter",
       "description": "Échange une de tes propriétés contre une de l’adversaire (hors collections complètes).",
       "nameEn": "Hat Swap",
-      "descriptionEn": "Swap one of your properties for an opponent’s (not from complete sets)."
+      "descriptionEn": "Swap one of your properties for an opponent’s (not from complete sets).",
+      "image": "assets/art/hatter.svg"
     },
     {
       "id": "deal-breaker-1",
@@ -997,7 +1065,8 @@
       "art": "queen",
       "description": "Saisis une collection complète de l’adversaire. Aux risques de son « Sourire » !",
       "nameEn": "Off with Their Head!",
-      "descriptionEn": "Seize an opponent’s complete set. At the risk of their “Smile”!"
+      "descriptionEn": "Seize an opponent’s complete set. At the risk of their “Smile”!",
+      "image": "assets/art/queen.svg"
     },
     {
       "id": "deal-breaker-2",
@@ -1008,7 +1077,8 @@
       "art": "queen",
       "description": "Saisis une collection complète de l’adversaire. Aux risques de son « Sourire » !",
       "nameEn": "Off with Their Head!",
-      "descriptionEn": "Seize an opponent’s complete set. At the risk of their “Smile”!"
+      "descriptionEn": "Seize an opponent’s complete set. At the risk of their “Smile”!",
+      "image": "assets/art/queen.svg"
     },
     {
       "id": "just-say-no-1",
@@ -1019,7 +1089,8 @@
       "art": "grin",
       "description": "Réaction : annule l’action adverse. Jouable en chaîne, en réponse à un autre « Sourire ».",
       "nameEn": "Cheshire Smile",
-      "descriptionEn": "Reaction: cancel the opponent’s action. Playable in a chain, in reply to another “Smile”."
+      "descriptionEn": "Reaction: cancel the opponent’s action. Playable in a chain, in reply to another “Smile”.",
+      "image": "assets/art/grin.svg"
     },
     {
       "id": "just-say-no-2",
@@ -1030,7 +1101,8 @@
       "art": "grin",
       "description": "Réaction : annule l’action adverse. Jouable en chaîne, en réponse à un autre « Sourire ».",
       "nameEn": "Cheshire Smile",
-      "descriptionEn": "Reaction: cancel the opponent’s action. Playable in a chain, in reply to another “Smile”."
+      "descriptionEn": "Reaction: cancel the opponent’s action. Playable in a chain, in reply to another “Smile”.",
+      "image": "assets/art/grin.svg"
     },
     {
       "id": "just-say-no-3",
@@ -1041,7 +1113,8 @@
       "art": "grin",
       "description": "Réaction : annule l’action adverse. Jouable en chaîne, en réponse à un autre « Sourire ».",
       "nameEn": "Cheshire Smile",
-      "descriptionEn": "Reaction: cancel the opponent’s action. Playable in a chain, in reply to another “Smile”."
+      "descriptionEn": "Reaction: cancel the opponent’s action. Playable in a chain, in reply to another “Smile”.",
+      "image": "assets/art/grin.svg"
     },
     {
       "id": "debt-collector-1",
@@ -1052,7 +1125,8 @@
       "art": "gryphon",
       "description": "L’adversaire te paie 3M. Pas de monnaie rendue !",
       "nameEn": "The Bailiff Demands His Due",
-      "descriptionEn": "Your opponent pays you 3M. No change given!"
+      "descriptionEn": "Your opponent pays you 3M. No change given!",
+      "image": "assets/art/gryphon.svg"
     },
     {
       "id": "debt-collector-2",
@@ -1063,7 +1137,8 @@
       "art": "gryphon",
       "description": "L’adversaire te paie 3M. Pas de monnaie rendue !",
       "nameEn": "The Bailiff Demands His Due",
-      "descriptionEn": "Your opponent pays you 3M. No change given!"
+      "descriptionEn": "Your opponent pays you 3M. No change given!",
+      "image": "assets/art/gryphon.svg"
     },
     {
       "id": "debt-collector-3",
@@ -1074,7 +1149,8 @@
       "art": "gryphon",
       "description": "L’adversaire te paie 3M. Pas de monnaie rendue !",
       "nameEn": "The Bailiff Demands His Due",
-      "descriptionEn": "Your opponent pays you 3M. No change given!"
+      "descriptionEn": "Your opponent pays you 3M. No change given!",
+      "image": "assets/art/gryphon.svg"
     },
     {
       "id": "birthday-1",
@@ -1085,7 +1161,8 @@
       "art": "dormouse",
       "description": "C'est ton Non-Anniversaire : l’adversaire te paie 2M.",
       "nameEn": "An Unbirthday!",
-      "descriptionEn": "It’s your Unbirthday: your opponent pays you 2M."
+      "descriptionEn": "It’s your Unbirthday: your opponent pays you 2M.",
+      "image": "assets/art/dormouse.svg"
     },
     {
       "id": "birthday-2",
@@ -1096,7 +1173,8 @@
       "art": "dormouse",
       "description": "C'est ton Non-Anniversaire : l’adversaire te paie 2M.",
       "nameEn": "An Unbirthday!",
-      "descriptionEn": "It’s your Unbirthday: your opponent pays you 2M."
+      "descriptionEn": "It’s your Unbirthday: your opponent pays you 2M.",
+      "image": "assets/art/dormouse.svg"
     },
     {
       "id": "birthday-3",
@@ -1107,7 +1185,8 @@
       "art": "dormouse",
       "description": "C'est ton Non-Anniversaire : l’adversaire te paie 2M.",
       "nameEn": "An Unbirthday!",
-      "descriptionEn": "It’s your Unbirthday: your opponent pays you 2M."
+      "descriptionEn": "It’s your Unbirthday: your opponent pays you 2M.",
+      "image": "assets/art/dormouse.svg"
     },
     {
       "id": "double-rent-1",
@@ -1118,7 +1197,8 @@
       "art": "potion",
       "description": "À jouer avec un loyer ce tour-ci : double son montant.",
       "nameEn": "Growing Potion",
-      "descriptionEn": "Play with a rent this turn: double its amount."
+      "descriptionEn": "Play with a rent this turn: double its amount.",
+      "image": "assets/art/potion.svg"
     },
     {
       "id": "double-rent-2",
@@ -1129,7 +1209,8 @@
       "art": "potion",
       "description": "À jouer avec un loyer ce tour-ci : double son montant.",
       "nameEn": "Growing Potion",
-      "descriptionEn": "Play with a rent this turn: double its amount."
+      "descriptionEn": "Play with a rent this turn: double its amount.",
+      "image": "assets/art/potion.svg"
     },
     {
       "id": "house-1",
@@ -1140,7 +1221,8 @@
       "art": "table",
       "description": "Pose-la sur une collection complète : +3M de loyer.",
       "nameEn": "Tea House",
-      "descriptionEn": "Place it on a complete set: +3M rent."
+      "descriptionEn": "Place it on a complete set: +3M rent.",
+      "image": "assets/art/table.svg"
     },
     {
       "id": "house-2",
@@ -1151,7 +1233,8 @@
       "art": "table",
       "description": "Pose-la sur une collection complète : +3M de loyer.",
       "nameEn": "Tea House",
-      "descriptionEn": "Place it on a complete set: +3M rent."
+      "descriptionEn": "Place it on a complete set: +3M rent.",
+      "image": "assets/art/table.svg"
     },
     {
       "id": "house-3",
@@ -1162,7 +1245,8 @@
       "art": "table",
       "description": "Pose-la sur une collection complète : +3M de loyer.",
       "nameEn": "Tea House",
-      "descriptionEn": "Place it on a complete set: +3M rent."
+      "descriptionEn": "Place it on a complete set: +3M rent.",
+      "image": "assets/art/table.svg"
     },
     {
       "id": "hotel-1",
@@ -1173,7 +1257,8 @@
       "art": "crown",
       "description": "Pose-le sur une Maison de Thé : +4M de loyer supplémentaires.",
       "nameEn": "Hatter's Hotel",
-      "descriptionEn": "Place it on a Tea House: +4M extra rent."
+      "descriptionEn": "Place it on a Tea House: +4M extra rent.",
+      "image": "assets/art/crown.svg"
     },
     {
       "id": "hotel-2",
@@ -1184,7 +1269,8 @@
       "art": "crown",
       "description": "Pose-le sur une Maison de Thé : +4M de loyer supplémentaires.",
       "nameEn": "Hatter's Hotel",
-      "descriptionEn": "Place it on a Tea House: +4M extra rent."
+      "descriptionEn": "Place it on a Tea House: +4M extra rent.",
+      "image": "assets/art/crown.svg"
     },
     {
       "id": "money-1m-1",
@@ -1194,7 +1280,8 @@
       "art": "tarts",
       "description": "Argent : 1M versé à ta banque.",
       "nameEn": "Tartlet — 1M",
-      "descriptionEn": "Money: 1M paid into your bank."
+      "descriptionEn": "Money: 1M paid into your bank.",
+      "image": "assets/art/tarts.svg"
     },
     {
       "id": "money-1m-2",
@@ -1204,7 +1291,8 @@
       "art": "tarts",
       "description": "Argent : 1M versé à ta banque.",
       "nameEn": "Tartlet — 1M",
-      "descriptionEn": "Money: 1M paid into your bank."
+      "descriptionEn": "Money: 1M paid into your bank.",
+      "image": "assets/art/tarts.svg"
     },
     {
       "id": "money-1m-3",
@@ -1214,7 +1302,8 @@
       "art": "tarts",
       "description": "Argent : 1M versé à ta banque.",
       "nameEn": "Tartlet — 1M",
-      "descriptionEn": "Money: 1M paid into your bank."
+      "descriptionEn": "Money: 1M paid into your bank.",
+      "image": "assets/art/tarts.svg"
     },
     {
       "id": "money-1m-4",
@@ -1224,7 +1313,8 @@
       "art": "tarts",
       "description": "Argent : 1M versé à ta banque.",
       "nameEn": "Tartlet — 1M",
-      "descriptionEn": "Money: 1M paid into your bank."
+      "descriptionEn": "Money: 1M paid into your bank.",
+      "image": "assets/art/tarts.svg"
     },
     {
       "id": "money-1m-5",
@@ -1234,7 +1324,8 @@
       "art": "tarts",
       "description": "Argent : 1M versé à ta banque.",
       "nameEn": "Tartlet — 1M",
-      "descriptionEn": "Money: 1M paid into your bank."
+      "descriptionEn": "Money: 1M paid into your bank.",
+      "image": "assets/art/tarts.svg"
     },
     {
       "id": "money-1m-6",
@@ -1244,7 +1335,8 @@
       "art": "tarts",
       "description": "Argent : 1M versé à ta banque.",
       "nameEn": "Tartlet — 1M",
-      "descriptionEn": "Money: 1M paid into your bank."
+      "descriptionEn": "Money: 1M paid into your bank.",
+      "image": "assets/art/tarts.svg"
     },
     {
       "id": "money-1m-7",
@@ -1254,7 +1346,8 @@
       "art": "tarts",
       "description": "Argent : 1M versé à ta banque.",
       "nameEn": "Tartlet — 1M",
-      "descriptionEn": "Money: 1M paid into your bank."
+      "descriptionEn": "Money: 1M paid into your bank.",
+      "image": "assets/art/tarts.svg"
     },
     {
       "id": "money-1m-8",
@@ -1264,7 +1357,8 @@
       "art": "tarts",
       "description": "Argent : 1M versé à ta banque.",
       "nameEn": "Tartlet — 1M",
-      "descriptionEn": "Money: 1M paid into your bank."
+      "descriptionEn": "Money: 1M paid into your bank.",
+      "image": "assets/art/tarts.svg"
     },
     {
       "id": "money-1m-9",
@@ -1274,7 +1368,8 @@
       "art": "tarts",
       "description": "Argent : 1M versé à ta banque.",
       "nameEn": "Tartlet — 1M",
-      "descriptionEn": "Money: 1M paid into your bank."
+      "descriptionEn": "Money: 1M paid into your bank.",
+      "image": "assets/art/tarts.svg"
     },
     {
       "id": "money-1m-10",
@@ -1284,7 +1379,8 @@
       "art": "tarts",
       "description": "Argent : 1M versé à ta banque.",
       "nameEn": "Tartlet — 1M",
-      "descriptionEn": "Money: 1M paid into your bank."
+      "descriptionEn": "Money: 1M paid into your bank.",
+      "image": "assets/art/tarts.svg"
     },
     {
       "id": "money-2m-1",
@@ -1294,7 +1390,8 @@
       "art": "teacup",
       "description": "Argent : 2M versé à ta banque.",
       "nameEn": "Tea Pudding — 2M",
-      "descriptionEn": "Money: 2M paid into your bank."
+      "descriptionEn": "Money: 2M paid into your bank.",
+      "image": "assets/art/teacup.svg"
     },
     {
       "id": "money-2m-2",
@@ -1304,7 +1401,8 @@
       "art": "teacup",
       "description": "Argent : 2M versé à ta banque.",
       "nameEn": "Tea Pudding — 2M",
-      "descriptionEn": "Money: 2M paid into your bank."
+      "descriptionEn": "Money: 2M paid into your bank.",
+      "image": "assets/art/teacup.svg"
     },
     {
       "id": "money-2m-3",
@@ -1314,7 +1412,8 @@
       "art": "teacup",
       "description": "Argent : 2M versé à ta banque.",
       "nameEn": "Tea Pudding — 2M",
-      "descriptionEn": "Money: 2M paid into your bank."
+      "descriptionEn": "Money: 2M paid into your bank.",
+      "image": "assets/art/teacup.svg"
     },
     {
       "id": "money-2m-4",
@@ -1324,7 +1423,8 @@
       "art": "teacup",
       "description": "Argent : 2M versé à ta banque.",
       "nameEn": "Tea Pudding — 2M",
-      "descriptionEn": "Money: 2M paid into your bank."
+      "descriptionEn": "Money: 2M paid into your bank.",
+      "image": "assets/art/teacup.svg"
     },
     {
       "id": "money-2m-5",
@@ -1334,7 +1434,8 @@
       "art": "teacup",
       "description": "Argent : 2M versé à ta banque.",
       "nameEn": "Tea Pudding — 2M",
-      "descriptionEn": "Money: 2M paid into your bank."
+      "descriptionEn": "Money: 2M paid into your bank.",
+      "image": "assets/art/teacup.svg"
     },
     {
       "id": "money-3m-1",
@@ -1344,7 +1445,8 @@
       "art": "potion",
       "description": "Argent : 3M versé à ta banque.",
       "nameEn": "Curious Flask — 3M",
-      "descriptionEn": "Money: 3M paid into your bank."
+      "descriptionEn": "Money: 3M paid into your bank.",
+      "image": "assets/art/potion.svg"
     },
     {
       "id": "money-3m-2",
@@ -1354,7 +1456,8 @@
       "art": "potion",
       "description": "Argent : 3M versé à ta banque.",
       "nameEn": "Curious Flask — 3M",
-      "descriptionEn": "Money: 3M paid into your bank."
+      "descriptionEn": "Money: 3M paid into your bank.",
+      "image": "assets/art/potion.svg"
     },
     {
       "id": "money-3m-3",
@@ -1364,7 +1467,8 @@
       "art": "potion",
       "description": "Argent : 3M versé à ta banque.",
       "nameEn": "Curious Flask — 3M",
-      "descriptionEn": "Money: 3M paid into your bank."
+      "descriptionEn": "Money: 3M paid into your bank.",
+      "image": "assets/art/potion.svg"
     },
     {
       "id": "money-4m-1",
@@ -1374,7 +1478,8 @@
       "art": "pocketwatch",
       "description": "Argent : 4M versé à ta banque.",
       "nameEn": "Curious Watch — 4M",
-      "descriptionEn": "Money: 4M paid into your bank."
+      "descriptionEn": "Money: 4M paid into your bank.",
+      "image": "assets/art/pocketwatch.svg"
     },
     {
       "id": "money-5m-1",
@@ -1384,7 +1489,8 @@
       "art": "crown",
       "description": "Argent : 5M versé à ta banque.",
       "nameEn": "Queen's Crown — 5M",
-      "descriptionEn": "Money: 5M paid into your bank."
+      "descriptionEn": "Money: 5M paid into your bank.",
+      "image": "assets/art/crown.svg"
     }
   ]
 }

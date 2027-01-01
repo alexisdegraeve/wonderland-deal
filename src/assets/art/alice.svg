@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="30%" r="75%"><stop offset="0%" stop-color="#f3f8ff"/><stop offset="100%" stop-color="#d7e6f7"/></radialGradient>
+  <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f6d36a"/><stop offset="100%" stop-color="#d79a2a"/></linearGradient>
+  <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7ec0f0"/><stop offset="100%" stop-color="#3f82c2"/></linearGradient>
+  <linearGradient id="apron" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#eef2f7"/></linearGradient>
+  <radialGradient id="skin" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffe9d3"/><stop offset="100%" stop-color="#f0c9a8"/></radialGradient>
+  <radialGradient id="cheek" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f4a9b5" stop-opacity=".85"/><stop offset="100%" stop-color="#f4a9b5" stop-opacity="0"/></radialGradient>
+  <filter id="s" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<g fill="#c9def5" opacity=".6"><circle cx="30" cy="34" r="10"/><circle cx="42" cy="28" r="8"/><circle cx="18" cy="30" r="7"/>
+<circle cx="160" cy="50" r="9"/><circle cx="172" cy="44" r="7"/><circle cx="150" cy="46" r="6"/></g>
+<!-- dress -->
+<g filter="url(#s)">
+  <path d="M58 132c-10 18-20 40-18 58h120c2-18-8-40-18-58l-10-16H68z" fill="url(#dress)" stroke="#2f6698" stroke-width="1.6"/>
+  <path d="M78 132l-8 58M122 132l8 58" stroke="#a9d4f5" stroke-width="1.2" opacity=".7"/>
+  <!-- apron -->
+  <path d="M78 130h44l8 50c-10 6-50 6-60 0z" fill="url(#apron)" stroke="#d7dde6" stroke-width="1.2"/>
+  <path d="M84 130l-6 18M116 130l6 18" stroke="#d7dde6" stroke-width="1.2"/>
+  <path d="M88 150h24M86 162h28" stroke="#e6ebf2" stroke-width="1.2"/>
+  <!-- collar -->
+  <path d="M82 118l18 14 18-14-4-6-14 8-14-8z" fill="#fff" stroke="#d7dde6" stroke-width="1"/>
+  <!-- puff sleeves -->
+  <ellipse cx="64" cy="132" rx="12" ry="10" fill="url(#dress)" stroke="#2f6698" stroke-width="1.2"/>
+  <ellipse cx="136" cy="132" rx="12" ry="10" fill="url(#dress)" stroke="#2f6698" stroke-width="1.2"/>
+</g>
+<!-- neck -->
+<path d="M92 108h16v14c-4 4-12 4-16 0z" fill="url(#skin)"/>
+<!-- head -->
+<g filter="url(#s)">
+  <ellipse cx="100" cy="78" rx="30" ry="32" fill="url(#skin)" stroke="#d9b08a" stroke-width="1.4"/>
+  <!-- hair back -->
+  <path d="M70 78c0-26 14-40 30-40s30 14 30 40c-4-10-10-16-18-18l-12 0-12 0c-8 2-14 8-18 18z" fill="url(#hair)" stroke="#c48922" stroke-width="1.2"/>
+  <!-- bangs -->
+  <path d="M72 74c2-16 12-26 28-26s26 10 28 26c-6-8-14-12-28-12s-22 4-28 12z" fill="url(#hair)"/>
+  <path d="M78 74q6 10 4 20M90 70q4 12 2 22M110 70q-4 12-2 22M122 74q-6 10-4 20" fill="none" stroke="#e8c060" stroke-width="1" opacity=".7"/>
+  <!-- side hair -->
+  <path d="M70 78c-2 10-2 20 2 30 4-8 4-18 2-28z" fill="url(#hair)" stroke="#c48922" stroke-width="1"/>
+  <path d="M130 78c2 10 2 20-2 30-4-8-4-18-2-28z" fill="url(#hair)" stroke="#c48922" stroke-width="1"/>
+  <!-- headband -->
+  <path d="M72 72c8-6 18-10 28-10s20 4 28 10" fill="none" stroke="#2f2a3a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M72 72c8-6 18-10 28-10s20 4 28 10" fill="none" stroke="#4a4455" stroke-width="2" stroke-linecap="round"/>
+  <!-- cheeks -->
+  <ellipse cx="84" cy="90" rx="6.5" ry="4" fill="url(#cheek)"/>
+  <ellipse cx="116" cy="90" rx="6.5" ry="4" fill="url(#cheek)"/>
+  <!-- eyes -->
+  <g>
+    <path d="M80 84q7-6 14 0" fill="#fff" stroke="#7a6a5a" stroke-width="1"/>
+    <path d="M106 84q7-6 14 0" fill="#fff" stroke="#7a6a5a" stroke-width="1"/>
+    <ellipse cx="88" cy="84" rx="4.2" ry="4.8" fill="#5a8fd6"/>
+    <ellipse cx="114" cy="84" rx="4.2" ry="4.8" fill="#5a8fd6"/>
+    <ellipse cx="88" cy="85" rx="2.6" ry="3" fill="#2f4f7a"/>
+    <ellipse cx="114" cy="85" rx="2.6" ry="3" fill="#2f4f7a"/>
+    <circle cx="89.5" cy="83" r="1.6" fill="#fff"/>
+    <circle cx="115.5" cy="83" r="1.6" fill="#fff"/>
+    <circle cx="86.5" cy="86.5" r="0.8" fill="#fff" opacity=".8"/>
+    <circle cx="112.5" cy="86.5" r="0.8" fill="#fff" opacity=".8"/>
+  </g>
+  <!-- lashes/brows -->
+  <path d="M79 80q8-5 16 0" fill="none" stroke="#7a5a2a" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M105 80q8-5 16 0" fill="none" stroke="#7a5a2a" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M79 84l-3-2M81 82l-2-3M121 84l3-2M119 82l2-3" stroke="#5a4020" stroke-width="0.9" stroke-linecap="round"/>
+  <!-- nose & mouth -->
+  <path d="M99 88q-2 6 1 8q3-2 1-8" fill="none" stroke="#d1a88a" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M93 100q7 5 14 0" fill="none" stroke="#c47a7a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M96 100q4 2 8 0" fill="#f2a7b0" opacity=".6"/>
+</g>
+<!-- little bottle prop -->
+<g transform="translate(148 150) rotate(10)" filter="url(#s)">
+  <rect x="-6" y="-18" width="12" height="6" rx="2" fill="#c9a45a" stroke="#9a7630" stroke-width="0.8"/>
+  <path d="M-8-12h16l4 10v14a10 8 0 0 1-24 0V-2z" fill="#d7eef8" stroke="#7aa6c0" stroke-width="1"/>
+  <path d="M-10 6q10 6 20 0v6a10 8 0 0 1-20 0z" fill="#8fd0f0" opacity=".8"/>
+  <text x="0" y="5" font-size="5" font-family="Georgia,serif" fill="#2f5f8a" text-anchor="middle" font-weight="700">DRINK</text>
+</g>
+</svg>

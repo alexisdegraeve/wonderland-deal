@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0%" stop-color="#f4f8ee"/><stop offset="100%" stop-color="#d8e8cc"/></radialGradient>
+  <linearGradient id="mallet" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d09060"/><stop offset="100%" stop-color="#8a5030"/></linearGradient>
+  <linearGradient id="flamingo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffb0c8"/><stop offset="100%" stop-color="#e87898"/></linearGradient>
+  <filter id="s" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<!-- grass ground -->
+<path d="M0 165h200v35H0z" fill="#a8d088" opacity=".5"/>
+<path d="M20 170c8-12 14-12 20 0 8-14 14-14 22 0 8-12 14-12 22 0 8-14 14-14 22 0 8-12 14-12 22 0 8-14 14-14 22 0 8-10 12-10 18 0" fill="none" stroke="#7aaa58" stroke-width="2.2" stroke-linecap="round"/>
+<!-- wicket (card soldier arch) -->
+<g filter="url(#s)">
+  <path d="M130 170V110c0-14 10-24 22-24s22 10 22 24v60" fill="none" stroke="#f0e8d8" stroke-width="10" stroke-linecap="round"/>
+  <path d="M130 170V110c0-14 10-24 22-24s22 10 22 24v60" fill="none" stroke="#e8dcd0" stroke-width="6" stroke-linecap="round"/>
+  <!-- card soldier as wicket decoration -->
+  <rect x="144" y="92" width="16" height="24" rx="2" fill="#fff" stroke="#d84040" stroke-width="1"/>
+  <path d="M152 98l-3 4 3 4 3-4z" fill="#d84040"/>
+</g>
+<!-- hedgehog ball -->
+<g filter="url(#s)" transform="translate(118 152)">
+  <ellipse cx="0" cy="0" rx="18" ry="14" fill="#b09070" stroke="#7a5a3a" stroke-width="1.5"/>
+  <!-- spines -->
+  <g stroke="#6a4a2a" stroke-width="1.5" stroke-linecap="round">
+    <path d="M-14-8l-6-6M-8-12l-4-8M0-14v-8M8-12l4-8M14-8l6-6M16-2l8-2M-16-2l-8-2"/>
+  </g>
+  <!-- face -->
+  <ellipse cx="-6" cy="2" rx="7" ry="6" fill="#f0dcc8"/>
+  <circle cx="-9" cy="0" r="2" fill="#2a2a2a"/><circle cx="-8.3" cy="-0.7" r="0.7" fill="#fff"/>
+  <ellipse cx="-12" cy="4" rx="2.5" ry="1.8" fill="#3a2a1a"/>
+  <path d="M-2 6l4 2M-2 8l4 0" stroke="#7a5a3a" stroke-width="1"/>
+  <!-- little feet curled -->
+  <path d="M6 12q4 4 2 8M-4 12q-2 4 0 8" fill="none" stroke="#d0b090" stroke-width="2" stroke-linecap="round"/>
+</g>
+<!-- flamingo mallet -->
+<g filter="url(#s)">
+  <!-- handle (neck) -->
+  <path d="M60 40c-10 20-14 50-6 90" fill="none" stroke="url(#flamingo)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M60 40c-10 20-14 50-6 90" fill="none" stroke="#ffcede" stroke-width="4" stroke-linecap="round"/>
+  <!-- head (mallet head) -->
+  <g transform="translate(54 136)">
+    <path d="M0-10c-18 0-30 10-30 22 0 8 6 14 16 14h28c6 0 10-4 10-10 0-10-8-18-24-26z" fill="url(#flamingo)" stroke="#d06080" stroke-width="1.8"/>
+    <!-- beak -->
+    <path d="M-30 10c-10 2-16 8-16 14 8 2 18-2 24-8z" fill="#1a1a1a"/>
+    <path d="M-30 14c-6 2-10 6-10 10 6 0 12-2 16-6z" fill="#f0d060"/>
+    <!-- eye -->
+    <circle cx="-6" cy="2" r="5" fill="#fff8e8" stroke="#d0a0a8" stroke-width="1"/>
+    <circle cx="-7" cy="2.5" r="2.8" fill="#f0d060"/>
+    <circle cx="-7.5" cy="3" r="1.6" fill="#2a2a2a"/>
+    <circle cx="-6" cy="1.5" r="0.9" fill="#fff"/>
+    <!-- feather detail -->
+    <path d="M10-4c8-6 18-6 24 0" fill="none" stroke="#f090a8" stroke-width="1.5"/>
+  </g>
+  <!-- legs/feet at top -->
+  <path d="M56 38l-10-14M64 38l8-14" stroke="#f0a0b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M44 24l-6 4 10 0M74 24l6 4-10 0" fill="#f0a0b8" stroke="#d06080" stroke-width="1"/>
+</g>
+</svg>

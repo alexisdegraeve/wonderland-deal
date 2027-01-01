@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="30%" r="75%"><stop offset="0%" stop-color="#fff6e6"/><stop offset="100%" stop-color="#ead9b8"/></radialGradient>
+  <linearGradient id="hat" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#5a6a5a"/><stop offset="100%" stop-color="#2f3a2f"/></linearGradient>
+  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d06a9a"/><stop offset="100%" stop-color="#9a3f6a"/></linearGradient>
+  <radialGradient id="skin" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffe8d0"/><stop offset="100%" stop-color="#efc9a8"/></radialGradient>
+  <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a5a8a"/><stop offset="100%" stop-color="#4a3458"/></linearGradient>
+  <filter id="s" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<!-- hat -->
+<g filter="url(#s)">
+  <ellipse cx="100" cy="88" rx="62" ry="14" fill="url(#hat)" stroke="#1e261e" stroke-width="1.8"/>
+  <path d="M58 88V44c0-8 18-16 42-16s42 8 42 16v44" fill="url(#hat)" stroke="#1e261e" stroke-width="1.8"/>
+  <ellipse cx="100" cy="44" rx="42" ry="12" fill="#4a5a4a" stroke="#1e261e" stroke-width="1.5"/>
+  <rect x="58" y="70" width="84" height="14" fill="url(#band)"/>
+  <!-- 10/6 card -->
+  <g transform="translate(126 52) rotate(12)">
+    <rect x="0" y="0" width="22" height="30" rx="2" fill="#fffaf0" stroke="#c9b88a" stroke-width="1"/>
+    <text x="4" y="12" font-size="9" font-family="Georgia,serif" fill="#2a2a2a" font-weight="700">10/6</text>
+  </g>
+  <!-- peacock feather -->
+  <path d="M66 78c-8-20-10-38-4-52" fill="none" stroke="#6a8a4a" stroke-width="2"/>
+  <ellipse cx="60" cy="24" rx="6" ry="10" fill="#4a9a7a" stroke="#2f6a5a" stroke-width="1"/>
+  <ellipse cx="60" cy="24" rx="3" ry="6" fill="#7ad0b0"/>
+  <ellipse cx="60" cy="25" rx="1.8" ry="3" fill="#2a4a6a"/>
+</g>
+<!-- face -->
+<g filter="url(#s)">
+  <ellipse cx="100" cy="122" rx="28" ry="30" fill="url(#skin)" stroke="#d4a882" stroke-width="1.4"/>
+  <!-- orange hair sides -->
+  <path d="M72 112c-6 4-10 14-8 24 4-6 6-14 8-20z" fill="#e07a3a"/>
+  <path d="M128 112c6 4 10 14 8 24-4-6-6-14-8-20z" fill="#e07a3a"/>
+  <path d="M78 100c6-6 14-10 22-10s16 4 22 10" fill="none" stroke="#d06a2a" stroke-width="3" stroke-linecap="round"/>
+  <!-- eyebrows big -->
+  <path d="M82 114q8-8 16-2" fill="none" stroke="#c06020" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M102 112q8-6 16 2" fill="none" stroke="#c06020" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- eyes wide/mad -->
+  <circle cx="90" cy="124" r="6.5" fill="#fff" stroke="#8a7a6a" stroke-width="1"/>
+  <circle cx="114" cy="122" r="5.5" fill="#fff" stroke="#8a7a6a" stroke-width="1"/>
+  <circle cx="91.5" cy="124.5" r="3.5" fill="#7ab86a"/>
+  <circle cx="115" cy="122.5" r="3" fill="#7ab86a"/>
+  <circle cx="92" cy="125" r="2" fill="#2a3a2a"/>
+  <circle cx="115.5" cy="123" r="1.7" fill="#2a3a2a"/>
+  <circle cx="93" cy="123" r="1.2" fill="#fff"/>
+  <circle cx="116.3" cy="121.5" r="1" fill="#fff"/>
+  <!-- nose -->
+  <path d="M100 126q-3 6 0 9q3-3 0-9" fill="none" stroke="#d1a88a" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- big smile -->
+  <path d="M86 140q14 10 28 0" fill="none" stroke="#a06050" stroke-width="2" stroke-linecap="round"/>
+  <path d="M90 141q10 5 20 0" fill="#f2b0a8" opacity=".6"/>
+  <!-- cheek -->
+  <ellipse cx="82" cy="134" rx="5" ry="3.5" fill="#f2b0a8" opacity=".5"/>
+  <ellipse cx="120" cy="132" rx="4.5" ry="3" fill="#f2b0a8" opacity=".5"/>
+</g>
+<!-- bow tie -->
+<g filter="url(#s)">
+  <path d="M84 152l16 8 16-8-3 12-13 5-13-5z" fill="#e8d060" stroke="#b89a20" stroke-width="1"/>
+  <circle cx="100" cy="160" r="3.5" fill="#f0dc78" stroke="#b89a20" stroke-width="0.8"/>
+  <path d="M84 152l-8 4 8 6M116 152l8 4-8 6" fill="#e8d060" stroke="#b89a20" stroke-width="1"/>
+</g>
+<!-- coat hint -->
+<path d="M60 175c8-18 22-28 40-28s32 10 40 28" fill="url(#coat)" stroke="#3a2845" stroke-width="1.5"/>
+<path d="M100 147v28" stroke="#6a5480" stroke-width="1" opacity=".6"/>
+</svg>

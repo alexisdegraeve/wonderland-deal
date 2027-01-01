@@ -26,6 +26,15 @@ export class CardComponent {
   readonly cardClick = output<Card>();
 
   readonly flipped = signal(false);
+  readonly imgFailedSrc = signal<string | null>(null);
+
+  /** Source de l'illustration: image explicite, sinon asset SVG par cl�� art. */
+  readonly artSrc = computed(() => {
+    const c = this.card();
+    return c.image || `assets/art/${c.art}.svg`;
+  });
+
+  readonly imgError = computed(() => this.imgFailedSrc() === this.artSrc());
 
   readonly meta = computed(() => {
     const c = this.card();
@@ -90,6 +99,10 @@ export class CardComponent {
   onBodyClick(): void {
     if (this.allowFlip()) this.flipped.update((v) => !v);
     this.cardClick.emit(this.card());
+  }
+
+  onArtError(): void {
+    this.imgFailedSrc.set(this.artSrc());
   }
 
   onPlay(event: Event): void {

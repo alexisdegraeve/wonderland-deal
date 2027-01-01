@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#f2f8f6"/><stop offset="100%" stop-color="#d4e4e0"/></radialGradient>
+  <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8ad0c8"/><stop offset="100%" stop-color="#4a9a90"/></linearGradient>
+  <linearGradient id="bld2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a0ddd4"/><stop offset="100%" stop-color="#5aaaa0"/></linearGradient>
+  <filter id="s" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<!-- smoke -->
+<g fill="#d8e4e8" opacity=".8">
+  <circle cx="145" cy="40" r="10"/><circle cx="158" cy="32" r="12"/><circle cx="172" cy="28" r="9"/><circle cx="182" cy="34" r="7"/>
+</g>
+<!-- building -->
+<g filter="url(#s)">
+  <!-- main block -->
+  <rect x="30" y="90" width="110" height="80" rx="2" fill="url(#bld)" stroke="#3a7a72" stroke-width="1.8"/>
+  <!-- sawtooth roof -->
+  <path d="M30 90l20-24v24l20-24v24l20-24v24l20-24v24l20-24v24z" fill="url(#bld2)" stroke="#3a7a72" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- chimney -->
+  <rect x="138" y="50" width="20" height="70" rx="2" fill="url(#bld)" stroke="#3a7a72" stroke-width="1.8"/>
+  <rect x="134" y="46" width="28" height="8" rx="2" fill="#6ab8b0" stroke="#3a7a72" stroke-width="1.2"/>
+  <!-- windows -->
+  <g fill="#d8f4f0" stroke="#3a7a72" stroke-width="1.2">
+    <rect x="42" y="105" width="16" height="20" rx="8"/>
+    <rect x="66" y="105" width="16" height="20" rx="8"/>
+    <rect x="90" y="105" width="16" height="20" rx="8"/>
+    <rect x="114" y="105" width="16" height="20" rx="8"/>
+  </g>
+  <g stroke="#8accc4" stroke-width="1">
+    <path d="M50 105v20M42 115h16M74 105v20M66 115h16M98 105v20M90 115h16M122 105v20M114 115h16"/>
+  </g>
+  <!-- door -->
+  <path d="M80 170v-32a14 14 0 0 1 28 0v32z" fill="#3a7a72" stroke="#2a5a54" stroke-width="1.5"/>
+  <circle cx="102" cy="152" r="2" fill="#d0e8e4"/>
+  <!-- gear decoration -->
+  <g transform="translate(160 130)">
+    <circle cx="0" cy="0" r="18" fill="none" stroke="#5aaaa0" stroke-width="4"/>
+    <circle cx="0" cy="0" r="8" fill="none" stroke="#5aaaa0" stroke-width="3"/>
+    <circle cx="0" cy="0" r="3" fill="#5aaaa0"/>
+    <g stroke="#5aaaa0" stroke-width="4" stroke-linecap="round">
+      <path d="M0-22v6M0 16v6M-22 0h6M16 0h6M-15-15l4 4M11 11l4 4M15-15l-4 4M-11 11l-4 4"/>
+    </g>
+  </g>
+</g>
+<!-- ground -->
+<path d="M20 170h160" stroke="#9ab8b0" stroke-width="2"/>
+</svg>

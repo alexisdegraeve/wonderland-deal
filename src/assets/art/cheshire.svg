@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#d4b8ea"/></radialGradient>
+  <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8b0f0"/><stop offset="100%" stop-color="#9a6bbd"/></linearGradient>
+  <linearGradient id="fur2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b07ad0"/><stop offset="100%" stop-color="#7a4fa0"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f0d8ff" stop-opacity=".9"/><stop offset="100%" stop-color="#f0d8ff" stop-opacity="0"/></radialGradient>
+  <filter id="s" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#4a2060" flood-opacity=".25"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<!-- mysterious mist -->
+<ellipse cx="100" cy="150" rx="70" ry="22" fill="url(#glow)"/>
+<g fill="#c9a3e0" opacity=".5">
+  <circle cx="26" cy="150" r="10"/><circle cx="44" cy="158" r="8"/><circle cx="160" cy="152" r="12"/><circle cx="178" cy160" r="7"/>
+</g>
+<!-- body hint -->
+<path d="M40 170c10-30 30-50 60-50s50 20 60 50" fill="none" stroke="#b08ac8" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+<path d="M45 168c10-26 28-44 55-44s45 18 55 44" fill="none" stroke="#d0b0e8" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+<!-- tail curl -->
+<path d="M150 150c18 0 28-10 24-24-4-10-16-8-18 0" fill="none" stroke="#a06ac0" stroke-width="6" stroke-linecap="round"/>
+<path d="M150 150c18 0 28-10 24-24-4-10-16-8-18 0" fill="none" stroke="#d0a8ee" stroke-width="2.5" stroke-linecap="round"/>
+<!-- head -->
+<g filter="url(#s)">
+  <!-- ears -->
+  <path d="M52 72 L38 28 L78 56 Z" fill="url(#fur)" stroke="#6a3f86" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M52 68 L44 40 L72 58 Z" fill="#f0b8d8"/>
+  <path d="M148 72 L162 28 L122 56 Z" fill="url(#fur)" stroke="#6a3f86" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M148 68 L156 40 L128 58 Z" fill="#f0b8d8"/>
+  <!-- face base -->
+  <ellipse cx="100" cy="96" rx="54" ry="46" fill="url(#fur)" stroke="#6a3f86" stroke-width="1.8"/>
+  <!-- stripes -->
+  <g stroke="#7a4fa0" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7">
+    <path d="M100 52v12M84 54l2 10M116 54l-2 10M68 60l6 8M132 60l-6 8"/>
+    <path d="M60 96h10M130 96h10M62 110h8M130 110h8"/>
+  </g>
+  <!-- cheek fluff -->
+  <ellipse cx="58" cy="104" rx="14" ry="12" fill="#d8b8ea" opacity=".7"/>
+  <ellipse cx="142" cy="104" rx="14" ry="12" fill="#d8b8ea" opacity=".7"/>
+  <!-- white muzzle area -->
+  <ellipse cx="100" cy="112" rx="30" ry="22" fill="#f3eaf8"/>
+  <!-- eyes (big, mischievous) -->
+  <g>
+    <path d="M66 90q16-14 32 0q-16 14-32 0z" fill="#f7ffb0" stroke="#6a7a20" stroke-width="1.5"/>
+    <path d="M102 90q16-14 32 0q-16 14-32 0z" fill="#f7ffb0" stroke="#6a7a20" stroke-width="1.5"/>
+    <ellipse cx="83" cy="90" rx="6" ry="8" fill="#6dc46d"/>
+    <ellipse cx="119" cy="90" rx="6" ry="8" fill="#6dc46d"/>
+    <ellipse cx="83" cy="91" rx="3.2" ry="6" fill="#1f3a1f"/>
+    <ellipse cx="119" cy="91" rx="3.2" ry="6" fill="#1f3a1f"/>
+    <circle cx="85" cy="87" r="2.2" fill="#fff"/>
+    <circle cx="121" cy="87" r="2.2" fill="#fff"/>
+    <circle cx="81" cy="94" r="1" fill="#fff" opacity=".7"/>
+    <circle cx="117" cy="94" r="1" fill="#fff" opacity=".7"/>
+  </g>
+  <!-- eyelids/brows mischievous -->
+  <path d="M64 86q18-16 36-2" fill="none" stroke="#6a3f86" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M100 84q18-14 36 2" fill="none" stroke="#6a3f86" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- nose -->
+  <path d="M95 106q5-5 10 0q-2 4-5 5q-3-1-5-5z" fill="#e8a0c0" stroke="#b07090" stroke-width="1"/>
+  <!-- THE GRIN -->
+  <path d="M68 114q32 28 64 0" fill="#fff" stroke="#6a3f86" stroke-width="2"/>
+  <path d="M72 116q28 20 56 0" fill="#fff"/>
+  <!-- teeth -->
+  <path d="M82 118v8M92 122v9M100 123v10M108 122v9M118 118v8" stroke="#d8cce0" stroke-width="1.2"/>
+  <path d="M68 114q6 2 10 4M132 114q-6 2-10 4" stroke="#6a3f86" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- whiskers -->
+  <g stroke="#8a6a9a" stroke-width="1.3" stroke-linecap="round">
+    <path d="M42 104l24 4M40 114l26 0M44 124l22-4"/>
+    <path d="M158 104l-24 4M160 114l-26 0M156 124l-22-4"/>
+  </g>
+  <!-- whisker dots -->
+  <g fill="#9a7aaa">
+    <circle cx="88" cy="110" r="1.2"/><circle cx="94" cy="113" r="1.2"/><circle cx="88" cy="116" r="1.2"/>
+    <circle cx="112" cy="110" r="1.2"/><circle cx="106" cy="113" r="1.2"/><circle cx="112" cy="116" r="1.2"/>
+  </g>
+</g>
+<!-- floating sparkles -->
+<g fill="#f0d8ff">
+  <path d="M30 50l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M175 90l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+  <path d="M168 140l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".6"/>
+</g>
+</svg>

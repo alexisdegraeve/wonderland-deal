@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0%" stop-color="#fff8ee"/><stop offset="100%" stop-color="#eadfca"/></radialGradient>
+  <radialGradient id="skin" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffe8d4"/><stop offset="100%" stop-color="#f0cdb0"/></radialGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e85a5a"/><stop offset="100%" stop-color="#b83030"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5a86d8"/><stop offset="100%" stop-color="#2f5aa8"/></linearGradient>
+  <filter id="s" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<!-- bodies -->
+<g filter="url(#s)">
+  <!-- left twin -->
+  <ellipse cx="68" cy="148" rx="28" ry="30" fill="#f4d86a" stroke="#c9a030" stroke-width="1.5"/>
+  <path d="M50 132h36v10H50z" fill="#fff" opacity=".4"/>
+  <circle cx="60" cy="138" r="3" fill="#e8c040" stroke="#c9a030" stroke-width="0.8"/>
+  <circle cx="76" cy="138" r="3" fill="#e8c040" stroke="#c9a030" stroke-width="0.8"/>
+  <!-- legs -->
+  <path d="M58 176l-4 14M78 176l4 14" stroke="#5a4a30" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="52" cy="190" rx="8" ry="4" fill="#3a3a3a"/>
+  <ellipse cx="84" cy="190" rx="8" ry="4" fill="#3a3a3a"/>
+  <!-- right twin -->
+  <ellipse cx="132" cy="148" rx="28" ry="30" fill="#f4d86a" stroke="#c9a030" stroke-width="1.5"/>
+  <path d="M114 132h36v10h-36z" fill="#fff" opacity=".4"/>
+  <circle cx="124" cy="138" r="3" fill="#e8c040" stroke="#c9a030" stroke-width="0.8"/>
+  <circle cx="140" cy="138" r="3" fill="#e8c040" stroke="#c9a030" stroke-width="0.8"/>
+  <path d="M122 176l-4 14M142 176l4 14" stroke="#5a4a30" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="116" cy="190" rx="8" ry="4" fill="#3a3a3a"/>
+  <ellipse cx="148" cy="190" rx="8" ry="4" fill="#3a3a3a"/>
+  <!-- arms linked -->
+  <path d="M90 150q10 8 20 0" fill="none" stroke="#f4d86a" stroke-width="8" stroke-linecap="round"/>
+</g>
+<!-- heads -->
+<g filter="url(#s)">
+  <!-- left head -->
+  <circle cx="68" cy="92" r="28" fill="url(#skin)" stroke="#d4a882" stroke-width="1.5"/>
+  <path d="M44 80a24 14 0 0 1 48 0z" fill="url(#red)" stroke="#8a2020" stroke-width="1.2"/>
+  <rect x="44" y="78" width="48" height="6" rx="2" fill="#cc4444"/>
+  <path d="M66 66h4v14h-4z" fill="#cc4444"/>
+  <ellipse cx="68" cy="64" rx="8" ry="5" fill="url(#red)" stroke="#8a2020" stroke-width="1"/>
+  <!-- face left -->
+  <circle cx="58" cy="96" r="4" fill="#fff" stroke="#8a7a6a" stroke-width="0.8"/>
+  <circle cx="78" cy="96" r="4" fill="#fff" stroke="#8a7a6a" stroke-width="0.8"/>
+  <circle cx="59" cy="96.5" r="2.2" fill="#4a78b8"/><circle cx="79" cy="96.5" r="2.2" fill="#4a78b8"/>
+  <circle cx="59.5" cy="97" r="1.2" fill="#1a2a3a"/><circle cx="79.5" cy="97" r="1.2" fill="#1a2a3a"/>
+  <circle cx="60.2" cy="95.5" r="0.8" fill="#fff"/><circle cx="80.2" cy="95.5" r="0.8" fill="#fff"/>
+  <ellipse cx="56" cy="104" rx="4" ry="2.5" fill="#f2b0a8" opacity=".6"/>
+  <ellipse cx="80" cy="104" rx="4" ry="2.5" fill="#f2b0a8" opacity=".6"/>
+  <path d="M66 102q2 2 4 0" fill="none" stroke="#d1a88a" stroke-width="1.2"/>
+  <path d="M60 110q8 6 16 0" fill="none" stroke="#a06050" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- right head -->
+  <circle cx="132" cy="92" r="28" fill="url(#skin)" stroke="#d4a882" stroke-width="1.5"/>
+  <path d="M108 80a24 14 0 0 1 48 0z" fill="url(#blue)" stroke="#1f3f7a" stroke-width="1.2"/>
+  <rect x="108" y="78" width="48" height="6" rx="2" fill="#4470c8"/>
+  <path d="M130 66h4v14h-4z" fill="#4470c8"/>
+  <ellipse cx="132" cy="64" rx="8" ry="5" fill="url(#blue)" stroke="#1f3f7a" stroke-width="1"/>
+  <!-- face right -->
+  <circle cx="122" cy="96" r="4" fill="#fff" stroke="#8a7a6a" stroke-width="0.8"/>
+  <circle cx="142" cy="96" r="4" fill="#fff" stroke="#8a7a6a" stroke-width="0.8"/>
+  <circle cx="123" cy="96.5" r="2.2" fill="#4a78b8"/><circle cx="143" cy="96.5" r="2.2" fill="#4a78b8"/>
+  <circle cx="123.5" cy="97" r="1.2" fill="#1a2a3a"/><circle cx="143.5" cy="97" r="1.2" fill="#1a2a3a"/>
+  <circle cx="124.2" cy="95.5" r="0.8" fill="#fff"/><circle cx="144.2" cy="95.5" r="0.8" fill="#fff"/>
+  <ellipse cx="120" cy="104" rx="4" ry="2.5" fill="#f2b0a8" opacity=".6"/>
+  <ellipse cx="144" cy="104" rx="4" ry="2.5" fill="#f2b0a8" opacity=".6"/>
+  <path d="M130 102q2 2 4 0" fill="none" stroke="#d1a88a" stroke-width="1.2"/>
+  <path d="M124 110q8 6 16 0" fill="none" stroke="#a06050" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+<!-- collar bows -->
+<path d="M58 122l10 5 10-5-2 8-8 4-8-4z" fill="#fff" stroke="#d8d0c0" stroke-width="1"/>
+<path d="M122 122l10 5 10-5-2 8-8 4-8-4z" fill="#fff" stroke="#d8d0c0" stroke-width="1"/>
+</svg>

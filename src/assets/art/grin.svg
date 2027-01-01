@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0%" stop-color="#2a1a3a"/><stop offset="100%" stop-color="#120a1e"/></radialGradient>
+  <radialGradient id="glowP" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#c08af0" stop-opacity=".7"/><stop offset="100%" stop-color="#c08af0" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<ellipse cx="100" cy="105" rx="80" ry="55" fill="url(#glowP)"/>
+<!-- floating eyes -->
+<g filter="url(#glow)">
+  <path d="M52 78q18-16 36 0q-18 16-36 0z" fill="#f4ff9a"/>
+  <path d="M112 78q18-16 36 0q-18 16-36 0z" fill="#f4ff9a"/>
+  <ellipse cx="71" cy="78" rx="7" ry="9" fill="#7ed87e"/>
+  <ellipse cx="131" cy="78" rx="7" ry="9" fill="#7ed87e"/>
+  <ellipse cx="71" cy="79" rx="3.5" ry="6.5" fill="#142814"/>
+  <ellipse cx="131" cy="79" rx="3.5" ry="6.5" fill="#142814"/>
+  <circle cx="73.5" cy="74.5" r="2.5" fill="#fff"/>
+  <circle cx="133.5" cy="74.5" r="2.5" fill="#fff"/>
+</g>
+<!-- brows -->
+<path d="M48 70q22-18 44-2" fill="none" stroke="#d8a8f8" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+<path d="M108 68q22-16 44 2" fill="none" stroke="#d8a8f8" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+<!-- the grin -->
+<g filter="url(#glow)">
+  <path d="M45 112q55 48 110 0" fill="#fff" stroke="#e8d0ff" stroke-width="2.5"/>
+  <path d="M50 114q50 36 100 0" fill="#fff"/>
+  <path d="M65 118v14M80 124v16M95 127v17M110 126v16M125 122v14M140 116v10" stroke="#dcc8ee" stroke-width="1.8"/>
+  <path d="M45 112q8 4 14 6M155 112q-8 4-14 6" stroke="#e8d0ff" stroke-width="2" stroke-linecap="round"/>
+</g>
+<!-- whisker hints -->
+<g stroke="#c9a0e8" stroke-width="1.5" stroke-linecap="round" opacity=".7">
+  <path d="M28 100l22 6M26 114l24 0M30 128l20-6"/>
+  <path d="M172 100l-22 6M174 114l-24 0M170 128l-20-6"/>
+</g>
+<!-- sparkles -->
+<g fill="#e8c8ff">
+  <path d="M28 44l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
+  <path d="M170 46l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  <path d="M160 160l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" opacity=".6"/>
+  <path d="M40 165l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" opacity=".6"/>
+</g>
+<text x="100" y="182" font-family="Georgia,serif" font-size="11" fill="#c9a0e8" text-anchor="middle" font-style="italic" opacity=".8">We're all mad here...</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#f8f4ea"/><stop offset="100%" stop-color="#e6daca"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c09060"/><stop offset="100%" stop-color="#7a5030"/></linearGradient>
+  <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaf2"/><stop offset="100%" stop-color="#efe4d0"/></linearGradient>
+  <filter id="s" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<!-- table -->
+<g filter="url(#s)">
+  <ellipse cx="100" cy="150" rx="80" ry="18" fill="#000" opacity=".1"/>
+  <path d="M35 110h130v12c0 10-29 20-65 20s-65-10-65-20z" fill="url(#wood)" stroke="#6a4228" stroke-width="1.5"/>
+  <ellipse cx="100" cy="110" rx="75" ry="22" fill="#d4a878" stroke="#6a4228" stroke-width="1.8"/>
+  <ellipse cx="100" cy="108" rx="65" ry="17" fill="url(#cloth)" stroke="#e0d4c0" stroke-width="1"/>
+  <!-- table legs -->
+  <path d="M45 128l-6 40M155 128l6 40M100 142v34" stroke="#7a5030" stroke-width="6" stroke-linecap="round"/>
+</g>
+<!-- teapot -->
+<g filter="url(#s)" transform="translate(100 78)">
+  <ellipse cx="0" cy="10" rx="26" ry="20" fill="#f0a8c0" stroke="#b07088" stroke-width="1.5"/>
+  <path d="M26 10q12 4 8 16-3 8-12 6" fill="none" stroke="#b07088" stroke-width="2.5"/>
+  <path d="M-18 2l-12-10 8 2" fill="none" stroke="#b07088" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M-6-10h12l4 6H-10z" fill="#e8a0b8" stroke="#b07088" stroke-width="1.2"/>
+  <circle cx="0" cy="-12" r="4" fill="#f0b8cc" stroke="#b07088" stroke-width="1"/>
+  <ellipse cx="-6" cy="4" rx="6" ry="4" fill="#f8c8d8" opacity=".6"/>
+</g>
+<!-- cups -->
+<g filter="url(#s)">
+  <g transform="translate(48 92)">
+    <path d="M-14 0h28v6a14 10 0 0 1-28 0z" fill="#fffaf2" stroke="#c9bda8" stroke-width="1.2"/>
+    <ellipse cx="0" cy="0" rx="14" ry="4" fill="#fff" stroke="#c9bda8" stroke-width="1"/>
+    <path d="M14 2q8 2 6 8-2 4-8 3" fill="none" stroke="#c9bda8" stroke-width="1.8"/>
+  </g>
+  <g transform="translate(152 94)">
+    <path d="M-14 0h28v6a14 10 0 0 1-28 0z" fill="#fffaf2" stroke="#c9bda8" stroke-width="1.2"/>
+    <ellipse cx="0" cy="0" rx="14" ry="4" fill="#fff" stroke="#c9bda8" stroke-width="1"/>
+    <path d="M-14 2q-8 2-6 8 2 4 8 3" fill="none" stroke="#c9bda8" stroke-width="1.8"/>
+  </g>
+</g>
+<!-- cake -->
+<g filter="url(#s)" transform="translate(100 100)">
+  <ellipse cx="0" cy="6" rx="20" ry="6" fill="#f0e0d0"/>
+  <path d="M-20-6h40v12c0 4-9 8-20 8s-20-4-20-8z" fill="#f4d8c8" stroke="#d8b8a0" stroke-width="1"/>
+  <ellipse cx="0" cy="-6" rx="20" ry="6" fill="#ffe8d8" stroke="#d8b8a0" stroke-width="1"/>
+  <path d="M-20-6c0-8 9-14 20-14s20 6 20 14" fill="#f8a0b8" stroke="#d07088" stroke-width="1"/>
+  <ellipse cx="0" cy="-14" rx="6" ry="3" fill="#ff6080"/>
+  <rect x="-1" y="-26" width="2" height="10" fill="#ffe080"/>
+  <path d="M0-30c2-4 0-6-2-4 0 3 0 5 2 4z" fill="#ffb040"/>
+</g>
+</svg>

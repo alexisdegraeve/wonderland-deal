@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0%" stop-color="#fffaf2"/><stop offset="100%" stop-color="#efe4cc"/></radialGradient>
+  <linearGradient id="porcelain" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e8e0d4"/></linearGradient>
+  <linearGradient id="tea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d0a060"/><stop offset="100%" stop-color="#8a5a2a"/></linearGradient>
+  <filter id="s" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<!-- steam -->
+<g fill="none" stroke="#c9d8e4" stroke-width="2.5" stroke-linecap="round">
+  <path d="M75 58c6-10-4-18 4-28"/>
+  <path d="M100 52c6-10-4-18 4-28"/>
+  <path d="M125 58c6-10-4-18 4-28"/>
+</g>
+<!-- saucer -->
+<g filter="url(#s)">
+  <ellipse cx="100" cy="150" rx="78" ry="16" fill="url(#porcelain)" stroke="#c9bda8" stroke-width="2"/>
+  <ellipse cx="100" cy="146" rx="56" ry="8" fill="none" stroke="#e0d8c8" stroke-width="1.5"/>
+  <ellipse cx="100" cy="144" rx="30" ry="4" fill="#f0eae0"/>
+</g>
+<!-- cup -->
+<g filter="url(#s)">
+  <path d="M42 88h116v16c0 30-26 50-58 50s-58-20-58-50z" fill="url(#porcelain)" stroke="#c9bda8" stroke-width="2"/>
+  <ellipse cx="100" cy="88" rx="58" ry="14" fill="#fffaf4" stroke="#c9bda8" stroke-width="2"/>
+  <!-- tea surface -->
+  <ellipse cx="100" cy="88" rx="50" ry="9" fill="url(#tea)"/>
+  <ellipse cx="90" cy="86" rx="18" ry="4" fill="#e8c080" opacity=".5"/>
+  <!-- handle -->
+  <path d="M158 96q28 6 20 32-6 20-26 16" fill="none" stroke="#c9bda8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M158 96q28 6 20 32-6 20-26 16" fill="none" stroke="#f0eae0" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- floral pattern -->
+  <g>
+    <circle cx="70" cy="122" r="8" fill="none" stroke="#d4a0b0" stroke-width="1.5"/>
+    <circle cx="70" cy="122" r="3" fill="#e8b8c8"/>
+    <circle cx="100" cy="132" r="8" fill="none" stroke="#d4a0b0" stroke-width="1.5"/>
+    <circle cx="100" cy="132" r="3" fill="#e8b8c8"/>
+    <circle cx="130" cy="122" r="8" fill="none" stroke="#d4a0b0" stroke-width="1.5"/>
+    <circle cx="130" cy="122" r="3" fill="#e8b8c8"/>
+    <path d="M60 122c-6-10 2-16 10-10M80 122c6-10-2-16-10-10M90 132c-6-10 2-16 10-10M110 132c6-10-2-16-10-10M120 122c-6-10 2-16 10-10M140 122c6-10-2-16-10-10" fill="none" stroke="#9ab88a" stroke-width="1.2"/>
+  </g>
+  <!-- gold rim -->
+  <ellipse cx="100" cy="88" rx="58" ry="14" fill="none" stroke="#e0c870" stroke-width="1.5"/>
+  <path d="M42 104h116" stroke="#e0c870" stroke-width="1" opacity=".6"/>
+</g>
+<!-- spoon -->
+<g filter="url(#s)" transform="translate(140 70) rotate(20)">
+  <rect x="-3" y="0" width="6" height="70" rx="2" fill="#d8d8e0" stroke="#a8a8b8" stroke-width="1"/>
+  <ellipse cx="0" cy="74" rx="8" ry="11" fill="#e0e0e8" stroke="#a8a8b8" stroke-width="1"/>
+</g>
+</svg>

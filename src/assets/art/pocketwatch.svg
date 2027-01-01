@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0%" stop-color="#fbf6e8"/><stop offset="100%" stop-color="#ece0c4"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#ffe88a"/><stop offset="0.4" stop-color="#f0c848"/><stop offset="100%" stop-color="#b88818"/></linearGradient>
+  <linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff2a8"/><stop offset="100%" stop-color="#d8a828"/></linearGradient>
+  <radialGradient id="face" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#f0e8d0"/></radialGradient>
+  <filter id="s" x="-5%" y="-5%" width="115%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".22"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<g filter="url(#s)">
+  <!-- chain -->
+  <path d="M100 30c0-10 10-16 20-12s12 16 4 22" fill="none" stroke="#d4a830" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#d4a830" stroke-width="2.5" fill="none">
+    <ellipse cx="128" cy="46" rx="5" ry="7" transform="rotate(20 128 46)"/>
+    <ellipse cx="136" cy="58" rx="5" ry="7" transform="rotate(30 136 58)"/>
+    <ellipse cx="142" cy="72" rx="5" ry="7" transform="rotate(40 142 72)"/>
+    <ellipse cx="146" cy="86" rx="5" ry="7" transform="rotate(55 146 86)"/>
+  </g>
+  <!-- crown/ring -->
+  <circle cx="100" cy="38" r="8" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <rect x="92" y="42" width="16" height="12" rx="3" fill="url(#gold)" stroke="#a07010" stroke-width="1.5"/>
+  <circle cx="100" cy="30" r="5" fill="none" stroke="#d4a830" stroke-width="3"/>
+  <!-- outer case -->
+  <circle cx="100" cy="112" r="58" fill="url(#gold)" stroke="#a07010" stroke-width="2.5"/>
+  <circle cx="100" cy="112" r="52" fill="url(#gold2)" stroke="#c09020" stroke-width="1"/>
+  <!-- inner face -->
+  <circle cx="100" cy="112" r="46" fill="url(#face)" stroke="#d4c090" stroke-width="1.5"/>
+  <!-- roman numerals -->
+  <g font-family="Georgia,serif" font-size="12" fill="#5a4a2a" text-anchor="middle" font-weight="700">
+    <text x="100" y="78">XII</text>
+    <text x="134" y="87">I</text>
+    <text x="150" y="104">II</text>
+    <text x="156" y="124">III</text>
+    <text x="148" y="144">IV</text>
+    <text x="132" y="158">V</text>
+    <text x="100" y="164">VI</text>
+    <text x="68" y="158">VII</text>
+    <text x="52" y="144">VIII</text>
+    <text x="44" y="124">IX</text>
+    <text x="50" y="104">X</text>
+    <text x="66" y="87">XI</text>
+  </g>
+  <!-- minute marks -->
+  <g stroke="#a09070" stroke-width="1">
+    <circle cx="100" cy="70" r="1.5" fill="#a09070"/>
+    <circle cx="142" cy="112" r="1.5" fill="#a09070"/>
+    <circle cx="100" cy="154" r="1.5" fill="#a09070"/>
+    <circle cx="58" cy="112" r="1.5" fill="#a09070"/>
+  </g>
+  <!-- hands -->
+  <path d="M100 112V84" stroke="#2a2a2a" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M100 112l22 14" stroke="#2a2a2a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M100 112l-10 20" stroke="#b04040" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="100" cy="112" r="5" fill="url(#gold)" stroke="#a07010" stroke-width="1"/>
+  <circle cx="100" cy="112" r="2" fill="#6a5010"/>
+  <!-- decorative filigree -->
+  <path d="M100 72c-4 6-4 10 0 14 4-4 4-8 0-14z" fill="none" stroke="#d8c8a0" stroke-width="1" opacity=".7"/>
+</g>
+</svg>

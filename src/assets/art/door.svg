@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#f6f0e4"/><stop offset="100%" stop-color="#e0d4c0"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#a06840"/><stop offset="100%" stop-color="#5a3218"/></linearGradient>
+  <linearGradient id="wood2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c08858"/><stop offset="100%" stop-color="#7a4a28"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#ffe88a"/><stop offset="100%" stop-color="#c99618"/></linearGradient>
+  <filter id="s" x="-5%" y="-5%" width="110%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".22"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<!-- frame -->
+<g filter="url(#s)">
+  <path d="M45 180V70c0-34 24-54 55-54s55 20 55 54v110z" fill="#6a4028" stroke="#3a1e10" stroke-width="2"/>
+  <path d="M54 180V72c0-30 20-48 46-48s46 18 46 48v108z" fill="url(#wood)"/>
+  <!-- panels -->
+  <path d="M64 100V76c0-22 16-36 36-36s36 14 36 36v24z" fill="url(#wood2)" stroke="#5a3218" stroke-width="1.5"/>
+  <path d="M68 98V78c0-18 14-30 32-30s32 12 32 30v20z" fill="none" stroke="#d4a878" stroke-width="1" opacity=".5"/>
+  <rect x="64" y="108" width="72" height="64" rx="4" fill="url(#wood2)" stroke="#5a3218" stroke-width="1.5"/>
+  <rect x="68" y="112" width="64" height="56" rx="2" fill="none" stroke="#d4a878" stroke-width="1" opacity=".5"/>
+  <!-- arch detail -->
+  <path d="M100 40v20M82 50l6 10M118 50l-6 10" stroke="#d4a878" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+  <!-- doorknob -->
+  <circle cx="128" cy="120" r="8" fill="url(#gold)" stroke="#a07010" stroke-width="1.5"/>
+  <circle cx="128" cy="120" r="4" fill="#ffe88a"/>
+  <circle cx="126" cy="118" r="1.5" fill="#fff8c0"/>
+  <!-- keyhole -->
+  <circle cx="128" cy="138" r="4" fill="#2a1a10"/>
+  <path d="M125 138h6l-2 10h-2z" fill="#2a1a10"/>
+</g>
+<!-- vines -->
+<g fill="none" stroke="#6a9a50" stroke-width="2.5" stroke-linecap="round">
+  <path d="M45 90c-8-10-6-20 4-28"/>
+  <path d="M155 90c8-10 6-20-4-28"/>
+  <path d="M44 130c-10 0-14-10-10-20"/>
+  <path d="M156 130c10 0 14-10 10-20"/>
+</g>
+<g fill="#7ab860">
+  <ellipse cx="42" cy="60" rx="6" ry="4" transform="rotate(-30 42 60)"/>
+  <ellipse cx="52" cy="52" rx="6" ry="4" transform="rotate(20 52 52)"/>
+  <ellipse cx="36" cy="78" rx="6" ry="4" transform="rotate(-50 36 78)"/>
+  <ellipse cx="158" cy="60" rx="6" ry="4" transform="rotate(30 158 60)"/>
+  <ellipse cx="148" cy="52" rx="6" ry="4" transform="rotate(-20 148 52)"/>
+  <ellipse cx="164" cy="78" rx="6" ry="4" transform="rotate(50 164 78)"/>
+</g>
+<!-- small "Drink Me" bottle at base -->
+<g transform="translate(160 165) scale(0.5)" filter="url(#s)">
+  <rect x="-6" y="-18" width="12" height="6" rx="2" fill="#c9a45a"/>
+  <path d="M-8-12h16l4 10v14a10 8 0 0 1-24 0V-2z" fill="#d7eef8" stroke="#7aa6c0" stroke-width="1.5"/>
+  <path d="M-10 6q10 6 20 0v6a10 8 0 0 1-20 0z" fill="#8fd0f0" opacity=".8"/>
+</g>
+</svg>

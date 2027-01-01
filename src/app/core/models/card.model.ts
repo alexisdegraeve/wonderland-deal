@@ -25,6 +25,8 @@ export interface CardDefinition {
   type: CardType;
   value: number;
   art: ArtKey;
+  /** Chemin optionnel vers une illustration (SVG/PNG/JPG) dans les assets. */
+  image?: string;
   description: string;
   color?: PropertyColor;
   colors?: PropertyColor[];

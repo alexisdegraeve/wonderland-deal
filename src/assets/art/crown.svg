@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0%" stop-color="#fff8e6"/><stop offset="100%" stop-color="#f0dfb8"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0%" stop-color="#ffe88a"/><stop offset="0.5" stop-color="#f0c848"/><stop offset="100%" stop-color="#c99618"/></linearGradient>
+  <linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff2b0"/><stop offset="100%" stop-color="#e0b030"/></linearGradient>
+  <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d84040"/><stop offset="100%" stop-color="#8a1e1e"/></linearGradient>
+  <filter id="s" x="-5%" y="-10%" width="110%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".2"/></filter>
+</defs>
+<rect width="200" height="200" rx="18" fill="url(#bg)"/>
+<!-- cushion glow -->
+<ellipse cx="100" cy="150" rx="65" ry="18" fill="#e8d4a0" opacity=".6"/>
+<g filter="url(#s)">
+  <!-- crown base band -->
+  <path d="M38 118c0 18 28 30 62 30s62-12 62-30v-10H38z" fill="url(#gold)" stroke="#a07010" stroke-width="2"/>
+  <path d="M38 108h124v10c0 18-28 30-62 30s-62-12-62-30z" fill="url(#velvet)" opacity=".25"/>
+  <!-- band jewels -->
+  <circle cx="60" cy="122" r="6" fill="#5ab0e8" stroke="#2a70a8" stroke-width="1"/>
+  <circle cx="60" cy="122" r="2.5" fill="#a8dcff"/>
+  <circle cx="100" cy="128" r="7" fill="#e84a5a" stroke="#a02030" stroke-width="1"/>
+  <circle cx="100" cy="128" r="3" fill="#ff9098"/>
+  <circle cx="140" cy="122" r="6" fill="#5ab0e8" stroke="#2a70a8" stroke-width="1"/>
+  <circle cx="140" cy="122" r="2.5" fill="#a8dcff"/>
+  <!-- points -->
+  <path d="M38 108l12-52 28 34 22-58 22 58 28-34 12 52" fill="url(#gold2)" stroke="#a07010" stroke-width="2" stroke-linejoin="round"/>
+  <!-- inner velvet peaks -->
+  <path d="M54 106l10-36 20 26 16-44 16 44 20-26 10 36" fill="url(#velvet)" opacity=".35"/>
+  <!-- top jewels -->
+  <circle cx="100" cy="36" r="9" fill="#e84a5a" stroke="#a02030" stroke-width="1.5"/>
+  <circle cx="100" cy="36" r="4" fill="#ff9098"/>
+  <circle cx="100" cy="33" r="1.8" fill="#ffd0d4"/>
+  <circle cx="50" cy="62" r="6" fill="#7ad06a" stroke="#3a8a30" stroke-width="1"/>
+  <circle cx="50" cy="62" r="2.5" fill="#c0f0b0"/>
+  <circle cx="150" cy="62" r="6" fill="#7ad06a" stroke="#3a8a30" stroke-width="1"/>
+  <circle cx="150" cy="62" r="2.5" fill="#c0f0b0"/>
+  <circle cx="72" cy="78" r="4" fill="#f4d86a" stroke="#b89220" stroke-width="0.8"/>
+  <circle cx="128" cy="78" r="4" fill="#f4d86a" stroke="#b89220" stroke-width="0.8"/>
+  <!-- fleur-de-lis hints -->
+  <path d="M100 52c-4 6-4 12 0 18 4-6 4-12 0-18z" fill="#ffe88a" stroke="#b08010" stroke-width="1"/>
+</g>
+<!-- sparkles -->
+<g fill="#ffe88a">
+  <path d="M28 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M172 48l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+  <path d="M165 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".6"/>
+</g>
+</svg>
